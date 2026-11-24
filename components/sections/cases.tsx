@@ -2,36 +2,65 @@
 
 import useEmblaCarousel from "embla-carousel-react";
 import { ChevronLeft, ChevronRight, Target } from "lucide-react";
+import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 
-const cases = [
+type Case = {
+  name: string;
+  headline: string;
+  imagePath: `/cases/${string}`;
+  imagePosition: string;
+  /** largura / altura do arquivo original */
+  imageAspect: number;
+};
+
+const CARD_ASPECT = 462 / 790;
+
+// Com object-cover, fotos horizontais são renderizadas bem mais largas que o
+// card. O sizes precisa refletir isso para o Next servir resolução suficiente.
+const getImageSizes = (imageAspect: number) => {
+  const scale = Math.max(1, imageAspect / CARD_ASPECT);
+  const w = (value: number) => Math.ceil(value * scale);
+  return `(max-width: 640px) ${w(80)}vw, (max-width: 768px) ${w(55)}vw, (max-width: 1024px) ${w(42)}vw, ${w(360)}px`;
+};
+
+const cases: Case[] = [
   {
-    initials: "TR",
-    color: "#f41ba7",
-    title: "Thiago Rangel — Deputado Federal | Eleições 2022",
-    description:
-      "Atuação estratégica na comunicação e no posicionamento político durante a campanha eleitoral de 2022, contribuindo para o fortalecimento da presença digital, construção narrativa e mobilização eleitoral. A campanha consolidou Thiago Rangel como uma das principais lideranças políticas emergentes da região, alcançando expressiva votação e forte conexão popular.",
+    name: "Kassiano Tavares",
+    headline: "De 1.546 a 5.790 votos: o resultado começou antes da campanha.",
+    imagePath: "/cases/kassiano.jpg",
+    imagePosition: "58% center",
+    imageAspect: 1440 / 962,
   },
   {
-    initials: "TR",
-    color: "#7357ff",
-    title: "Thamires Rangel — Vereadora | Eleições 2024",
-    description:
-      "Atuação estratégica na comunicação e no posicionamento político durante a campanha eleitoral de 2024, contribuindo para o fortalecimento da presença digital, construção narrativa e mobilização eleitoral. A campanha consolidou Thamires Rangel como uma das principais lideranças políticas emergentes da região, alcançando expressiva votação e forte conexão popular.",
+    name: "Thamires Rangel",
+    headline:
+      "Disseram que era cedo demais. Ela se tornou a vereadora mais jovem do Brasil.",
+    imagePath: "/cases/thamires.jpg",
+    imagePosition: "48% center",
+    imageAspect: 1440 / 960,
   },
   {
-    initials: "KC",
-    color: "#ff6b35",
-    title: "Kassia Carvalho — Vereadora | Eleições 2024",
-    description:
-      "Atuação direta na estruturação de posicionamento, comunicação e estratégia territorial durante a campanha de 2024. A construção política combinou presença digital, narrativa consistente e aproximação popular, ampliando a identificação com o eleitorado.",
+    name: "Thiago Rangel",
+    headline: "De um mandato recente a uma vitória estadual.",
+    imagePath: "/cases/thiago.jpg",
+    imagePosition: "50% center",
+    imageAspect: 2048 / 1367,
   },
   {
-    initials: "JM",
-    color: "#168f72",
-    title: "Projetos políticos — Estratégia e posicionamento",
-    description:
-      "Planejamento estratégico aplicado à construção de reputação, presença pública e comunicação política, conectando cenário, discurso e atuação para transformar projetos em campanhas competitivas.",
+    name: "Delegada Madeleine",
+    headline: "Nem toda derrota eleitoral significa o fim de uma trajetória.",
+    imagePath: "/cases/madeleine.jpg",
+    imagePosition: "45% center",
+    imageAspect: 1280 / 853,
+  },
+  {
+    name: "Mirian Porto",
+    headline:
+      "De uma trajetória municipal a um projeto de representação estadual.",
+    imagePath: "/cases/mirian.jpg",
+    imagePosition: "center top",
+    imageAspect: 2731 / 4096,
   },
 ];
 
@@ -96,35 +125,7 @@ const Cases = () => {
         </div>
 
         <div className="min-w-0">
-          <div ref={emblaRef} className="overflow-hidden">
-            <div className="flex -ml-4 sm:-ml-5">
-              {cases.map((item) => (
-                <article
-                  key={item.title}
-                  className="min-w-0 flex-[0_0_88%] pl-4 sm:flex-[0_0_48%] sm:pl-5 xl:flex-[0_0_35%]"
-                >
-                  <div className="flex h-full min-h-145 flex-col rounded-4xl bg-[#d9d9d9] p-5 sm:min-h-151 sm:rounded-[38px] sm:p-6">
-                    <div className="case-pattern relative aspect-[1.08] overflow-hidden rounded-2xl bg-white"></div>
-
-                    <h3 className="mt-6 text-lg leading-tight font-semibold">
-                      {item.title}
-                    </h3>
-                    <p className="mt-3 line-clamp-8 text-sm leading-snug">
-                      {item.description}
-                    </p>
-                    <a
-                      href="#contact"
-                      className="mt-auto flex min-h-10 items-center justify-center rounded-md bg-[#171717] px-5 py-3 text-sm text-green-system transition-colors hover:bg-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
-                    >
-                      Quero acessar
-                    </a>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-
-          <fieldset className="mt-5 flex gap-2">
+          <fieldset className="mb-5 flex gap-2">
             <legend className="sr-only">Controles do carrossel</legend>
             <button
               type="button"
@@ -145,6 +146,47 @@ const Cases = () => {
               <ChevronRight size={18} strokeWidth={3} />
             </button>
           </fieldset>
+
+          <div ref={emblaRef} className="overflow-hidden">
+            <div className="flex -ml-4 sm:-ml-5">
+              {cases.map((item) => (
+                <article
+                  key={item.name}
+                  className="@container min-w-0 flex-[0_0_82%] pl-4 sm:flex-[0_0_55%] sm:pl-5 md:flex-[0_0_42%] lg:flex-[0_0_50%] xl:flex-[0_0_44%]"
+                >
+                  {/* Medidas do Figma (card 462×790) convertidas em cqw para escalar com a largura do card */}
+                  <div className="relative isolate flex aspect-[462/790] flex-col items-center justify-end overflow-hidden rounded-[10.2cqw] bg-secondary px-[11cqw] pb-[16.7cqw] text-center text-white">
+                    <Image
+                      src={item.imagePath}
+                      alt={`Foto de ${item.name}`}
+                      fill
+                      quality={90}
+                      sizes={getImageSizes(item.imageAspect)}
+                      className="-z-20 object-cover"
+                      style={{ objectPosition: item.imagePosition }}
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 -z-10 bg-linear-to-b from-[#74747400] from-35% to-[#0e0e0e] to-95%"
+                    />
+
+                    <h3 className="w-full text-[max(24px,8.66cqw)] leading-[1.05] font-bold [font-family:var(--general-font)]!">
+                      {item.name}
+                    </h3>
+                    <p className="mt-[3.5cqw] max-w-[60.2cqw] text-[max(11px,3.9cqw)] leading-[1.18] font-bold uppercase">
+                      {item.headline}
+                    </p>
+                    <a
+                      href="#contact"
+                      className="mt-[5.5cqw] flex h-[max(44px,15cqw)] w-[71.7cqw] items-center justify-center rounded-[2.4cqw] bg-green-system text-[max(13px,4.33cqw)] leading-[1.18] text-secondary transition-[filter] hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-system"
+                    >
+                      Quero acessar
+                    </a>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>

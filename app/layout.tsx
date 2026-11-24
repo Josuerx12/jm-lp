@@ -9,7 +9,7 @@ const bakbaOne = Bakbak_One({
 
 const baiJamjuree = Bai_Jamjuree({
   variable: "--general-font",
-  weight: ["600", "500", "400"],
+  weight: ["700", "600", "500", "400"],
 });
 
 export const metadata: Metadata = {
