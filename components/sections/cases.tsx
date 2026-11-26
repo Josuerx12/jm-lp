@@ -5,14 +5,7 @@ import { ChevronLeft, ChevronRight, Target } from "lucide-react";
 import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 
-type Case = {
-  name: string;
-  headline: string;
-  imagePath: `/cases/${string}`;
-  imagePosition: string;
-  /** largura / altura do arquivo original */
-  imageAspect: number;
-};
+import { cases } from "@/lib/content";
 
 const CARD_ASPECT = 462 / 790;
 
@@ -23,46 +16,6 @@ const getImageSizes = (imageAspect: number) => {
   const w = (value: number) => Math.ceil(value * scale);
   return `(max-width: 640px) ${w(80)}vw, (max-width: 768px) ${w(55)}vw, (max-width: 1024px) ${w(42)}vw, ${w(360)}px`;
 };
-
-const cases: Case[] = [
-  {
-    name: "Kassiano Tavares",
-    headline: "De 1.546 a 5.790 votos: o resultado começou antes da campanha.",
-    imagePath: "/cases/kassiano.jpg",
-    imagePosition: "58% center",
-    imageAspect: 1440 / 962,
-  },
-  {
-    name: "Thamires Rangel",
-    headline:
-      "Disseram que era cedo demais. Ela se tornou a vereadora mais jovem do Brasil.",
-    imagePath: "/cases/thamires.jpg",
-    imagePosition: "48% center",
-    imageAspect: 1440 / 960,
-  },
-  {
-    name: "Thiago Rangel",
-    headline: "De um mandato recente a uma vitória estadual.",
-    imagePath: "/cases/thiago.jpg",
-    imagePosition: "50% center",
-    imageAspect: 2048 / 1367,
-  },
-  {
-    name: "Delegada Madeleine",
-    headline: "Nem toda derrota eleitoral significa o fim de uma trajetória.",
-    imagePath: "/cases/madeleine.jpg",
-    imagePosition: "45% center",
-    imageAspect: 1280 / 853,
-  },
-  {
-    name: "Mirian Porto",
-    headline:
-      "De uma trajetória municipal a um projeto de representação estadual.",
-    imagePath: "/cases/mirian.jpg",
-    imagePosition: "center top",
-    imageAspect: 2731 / 4096,
-  },
-];
 
 const Cases = () => {
   const [emblaRef, emblaApi] = useEmblaCarousel({
@@ -158,7 +111,7 @@ const Cases = () => {
                   <div className="relative isolate flex aspect-[462/790] flex-col items-center justify-end overflow-hidden rounded-[10.2cqw] bg-secondary px-[11cqw] pb-[16.7cqw] text-center text-white">
                     <Image
                       src={item.imagePath}
-                      alt={`Foto de ${item.name}`}
+                      alt={`${item.name}, case de estratégia política`}
                       fill
                       quality={90}
                       sizes={getImageSizes(item.imageAspect)}

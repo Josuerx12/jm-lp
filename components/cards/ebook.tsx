@@ -4,14 +4,7 @@ import { ChevronDown } from "lucide-react";
 import Image from "next/image";
 import { useId, useState } from "react";
 
-export type Ebook = {
-  slug: string;
-  title: string;
-  description: string;
-  idealFor: string;
-  imagePath: `/images/e-books/${string}`;
-  purchaseUrl: string;
-};
+import type { Ebook } from "@/lib/content";
 
 const EbookCard = ({ ebook }: { ebook: Ebook }) => {
   const [openMoreAbout, setOpenMoreAbout] = useState(false);
@@ -83,7 +76,7 @@ const EbookCard = ({ ebook }: { ebook: Ebook }) => {
           href={ebook.purchaseUrl}
           className="mt-auto flex min-h-12 w-full items-center justify-center rounded-full bg-green-system px-6 py-3 text-base font-semibold text-secondary transition-transform hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-green-system"
         >
-          Comprar Ebook
+          Comprar e-book
         </a>
       </div>
     </article>

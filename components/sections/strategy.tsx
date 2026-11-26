@@ -65,10 +65,10 @@ const Strategy = () => {
       <div className="absolute bottom-10 -right-72 hidden lg:block">
         <Image
           src="/images/elements/peca.png"
-          alt="peça de xadrez"
+          alt=""
+          aria-hidden="true"
           width={394}
           height={703}
-          loading="eager"
           className="z-40 pointer-events-none blur-[4px]"
         />
       </div>

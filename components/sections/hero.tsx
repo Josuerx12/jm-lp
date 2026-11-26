@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Button from "../ui/button";
+import { ButtonLink } from "../ui/button";
 
 const Hero = () => {
   return (
@@ -7,11 +7,11 @@ const Hero = () => {
       <div className="max-w-xl pt-72 md:py-32">
         <Image
           src="/images/logo.png"
-          alt="Logo"
+          alt="Jônatas Manhães"
           width={160}
           height={85}
           className="h-auto w-32 sm:w-40 mx-auto lg:mx-0"
-          priority
+          preload
         />
         <h1 className="mt-8 text-center lg:text-start text-[2rem] leading-[1.08] sm:text-4xl md:text-5xl font-bold text-white">
           <span className="text-(--color-green)">
@@ -25,9 +25,9 @@ const Hero = () => {
           precisam estruturar comunicação, narrativa e mobilização eleitoral com
           método, clareza e direção.
         </p>
-        <Button className="mt-8 w-full sm:mt-10 sm:w-10/12">
+        <ButtonLink href="#contact" className="mt-8 w-full sm:mt-10 sm:w-10/12">
           Agendar consultoria estratégica
-        </Button>
+        </ButtonLink>
       </div>
     </section>
   );

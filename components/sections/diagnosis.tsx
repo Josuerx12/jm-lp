@@ -69,7 +69,8 @@ export const DiagnosisCta = () => {
     <section className="relative z-10 pt-12 lg:-mt-59 lg:pt-0">
       <Image
         src="/images/elements/peca.png"
-        alt="Peça de xadrez"
+        alt=""
+        aria-hidden="true"
         width={394}
         height={703}
         className="pointer-events-none absolute -top-25 -left-27 z-20 hidden h-auto w-55 rotate-4 lg:block xl:-left-32 xl:w-64"

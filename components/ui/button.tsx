@@ -45,4 +45,29 @@ const Button = (props: ButtonProps) => {
   );
 };
 
+export interface ButtonLinkProps
+  extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
+  href: string;
+}
+
+/** Mesmo visual do Button, mas como link (navegação/âncora). */
+export const ButtonLink = ({
+  className,
+  children,
+  ...rest
+}: ButtonLinkProps) => (
+  <a
+    className={[
+      baseStyles,
+      "inline-flex items-center justify-center text-center",
+      className,
+    ]
+      .filter(Boolean)
+      .join(" ")}
+    {...rest}
+  >
+    {children}
+  </a>
+);
+
 export default Button;

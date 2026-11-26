@@ -1,23 +1,25 @@
 import { Mail } from "lucide-react";
 import Image from "next/image";
 
+import { site } from "@/lib/site";
+
 const contacts = [
   {
     icon: null,
     label: "WhatsApp",
-    href: "#contact",
+    href: site.contact.whatsapp || "#contact",
     externalIconPath: "/images/icons/whatsapp.svg",
   },
   {
     icon: Mail,
     label: "E-mail",
-    href: "mailto:contato@jonatasmanhaes.com.br",
+    href: `mailto:${site.contact.email}`,
     externalIconPath: null,
   },
   {
     icon: null,
     label: "Instagram",
-    href: "#contact",
+    href: site.contact.instagram || "#contact",
     externalIconPath: "/images/icons/instagram.svg",
   },
 ];
@@ -25,7 +27,13 @@ const contacts = [
 const Footer = () => {
   return (
     <footer id="contact" className="bg-[#0c0c0c] text-white">
-      <section className="flex flex-col items-center justify-between gap-10 py-16 sm:flex-row md:py-20">
+      <section
+        aria-labelledby="contact-title"
+        className="flex flex-col items-center justify-between gap-10 py-16 sm:flex-row md:py-20"
+      >
+        <h2 id="contact-title" className="sr-only">
+          Contato
+        </h2>
         <Image
           src="/images/logo.png"
           alt="Jônatas Manhães"
@@ -35,18 +43,21 @@ const Footer = () => {
         />
 
         <div className="flex items-center gap-5 sm:max-w-lg">
-          <div className="flex flex-col gap-2">
+          <address className="flex flex-col gap-2 not-italic">
             {contacts.map(({ icon: Icon, label, href, externalIconPath }) => (
               <a
                 key={label}
                 href={href}
                 aria-label={label}
+                {...(href.startsWith("http")
+                  ? { target: "_blank", rel: "noopener noreferrer" }
+                  : {})}
                 className="flex size-9 items-center justify-center rounded-sm bg-green-system text-secondary transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-green-system"
               >
                 {externalIconPath ? (
                   <Image
                     src={externalIconPath}
-                    alt={label}
+                    alt=""
                     width={30}
                     height={30}
                     aria-hidden="true"
@@ -56,7 +67,7 @@ const Footer = () => {
                 ) : null}
               </a>
             ))}
-          </div>
+          </address>
           <p className="text-xl leading-tight font-semibold sm:text-2xl">
             Entre em contato para
             <br /> projetos, consultorias ou
@@ -66,7 +77,7 @@ const Footer = () => {
       </section>
 
       <div className="border-t border-white/10 py-4 text-center text-xs text-white/45">
-        Todos os direitos Reservados | Jônatas Manhães
+        © {new Date().getFullYear()} {site.name}. Todos os direitos reservados.
       </div>
     </footer>
   );

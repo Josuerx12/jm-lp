@@ -3,20 +3,9 @@
 import useEmblaCarousel from "embla-carousel-react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
-import type { Ebook } from "../cards/ebook";
-import EbookCard from "../cards/ebook";
 
-const ebooks: Ebook[] = [
-  {
-    slug: "o-jogo-comeca-antes",
-    title: "Pré-campanha: O jogo começa antes",
-    description:
-      "Como começar a construção política antes do período eleitoral, organizar presença pública, criar reputação e preparar o terreno para uma candidatura competitiva.",
-    idealFor: "pré-candidatos, assessores e lideranças em fase de preparação.",
-    imagePath: "/images/e-books/o-jogo-comeca-antes.png",
-    purchaseUrl: "#contact",
-  },
-];
+import { ebooks } from "@/lib/content";
+import EbookCard from "../cards/ebook";
 
 const Ebooks = () => {
   const [emblaRef, emblaApi] = useEmblaCarousel({

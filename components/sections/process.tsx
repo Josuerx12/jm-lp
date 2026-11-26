@@ -1,25 +1,6 @@
 import Image from "next/image";
 
-const data = [
-  {
-    iconPath: "/images/icons/share.svg",
-    title: "Conectar",
-    description:
-      "Entender o eleitor, identificar demandas reais e gerar identificação.",
-  },
-  {
-    iconPath: "/images/icons/connection.svg",
-    title: "Engajar",
-    description:
-      "Transformar atenção em participação ativa através de comunicação estratégica.",
-  },
-  {
-    iconPath: "/images/icons/union.svg",
-    title: "Consolidar",
-    description:
-      "Converter engajamento em apoio político consistente e intenção de voto.",
-  },
-];
+import { processSteps } from "@/lib/content";
 
 const Process = () => {
   return (
@@ -36,7 +17,7 @@ const Process = () => {
       </div>
 
       <div className="grid grid-cols-1 gap-6 my-12 mx-auto md:my-16 lg:grid-cols-3 lg:gap-5">
-        {data.map((item) => (
+        {processSteps.map((item) => (
           <div
             key={item.title}
             className="relative mx-auto flex aspect-square w-full max-w-80 justify-center items-center bg-secondary rounded-full lg:max-w-93.25"
@@ -44,7 +25,8 @@ const Process = () => {
             <div className="flex max-w-[78%] flex-col justify-center items-center gap-3 sm:gap-4">
               <Image
                 src={item.iconPath}
-                alt={item.title}
+                alt=""
+                aria-hidden="true"
                 width={57}
                 height={57}
               />

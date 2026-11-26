@@ -38,7 +38,8 @@ const Results = () => {
             <div className="flex justify-center items-center w-20 h-20 rounded-full bg-green-system shadow-[0_0_2px_var(--color-green),0_0_8px_var(--color-green),0_0_20px_var(--color-green)]">
               <Image
                 src={item.iconPath}
-                alt={`Ícone representando ${item.text}`}
+                alt=""
+                aria-hidden="true"
                 width={44}
                 height={44}
               />

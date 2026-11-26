@@ -1,41 +1,8 @@
 import { Check } from "lucide-react";
 import Image from "next/image";
 
+import { audiences, services } from "@/lib/content";
 import Button from "../ui/button";
-
-const contents = [
-  "Pré-campanhas",
-  "Campanhas eleitorais",
-  "Mandatos parlamentares",
-  "Estruturação de projetos políticos",
-];
-
-const activities = [
-  {
-    title: "Planejamento estratégico de campanha",
-    description:
-      "Definição de posicionamento, públicos prioritários e direção eleitoral.",
-  },
-  {
-    title: "Posicionamento e identidade política",
-    description:
-      "Clareza sobre quem você é, o que defende e como será percebido.",
-  },
-  {
-    title: "Estratégia digital e conteúdo",
-    description:
-      "Planejamento da presença online com foco em construção de autoridade e conexão com o eleitor.",
-  },
-  {
-    title: "Estruturação de pré-campanha",
-    description:
-      "Construção de reputação, visibilidade e base antes da disputa começar.",
-  },
-  {
-    title: "Estratégia de comunicação política",
-    description: "Organização do discurso, narrativa e presença pública.",
-  },
-];
 
 const About = () => {
   return (
@@ -43,10 +10,10 @@ const About = () => {
       <div className="absolute -top-14 -left-64 hidden lg:block">
         <Image
           src="/images/elements/peca.png"
-          alt="peça de xadrez"
+          alt=""
+          aria-hidden="true"
           width={250}
           height={500}
-          loading="eager"
           className="z-40! pointer-events-none rotate-25"
         />
       </div>
@@ -63,7 +30,7 @@ const About = () => {
         </p>
 
         <div className="mx-auto mt-5 grid max-w-60 grid-cols-1 gap-2 md:mx-0 md:mt-6 md:max-w-137.5 md:grid-cols-2 md:gap-4">
-          {contents.map((content) => (
+          {audiences.map((content) => (
             <Button
               className="min-h-8! rounded-full! px-3! py-1.5! text-xs! text-(--color-green)! md:min-h-12! md:px-4! md:py-2! md:text-sm!"
               variant="secondary"
@@ -104,7 +71,8 @@ const About = () => {
             <div className="flex flex-col gap-2 md:gap-4">
               <Image
                 src="/images/elements/torre.png"
-                alt="Torre"
+                alt=""
+                aria-hidden="true"
                 width={41}
                 height={41}
                 className="size-6 md:size-10"
@@ -123,7 +91,7 @@ const About = () => {
         </div>
 
         <div className="grid w-[72%] grid-cols-1 gap-2.5 pb-12 md:w-full md:grid-cols-2 md:gap-6 md:pb-32">
-          {activities.map((activity) => (
+          {services.map((activity) => (
             <div
               key={activity.title}
               className="relative flex items-center justify-center rounded border border-[#1C1C1C] bg-linear-to-r from-[#171717] to-[#080808] p-3.5 md:p-10"
