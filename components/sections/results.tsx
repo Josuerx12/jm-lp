@@ -24,7 +24,7 @@ const Results = () => {
         <br className="hidden sm:block" />
         São construção.
       </h2>
-      <p className="mt-4 text-base sm:text-2xl text-white">
+      <p className="mt-4 text-lg sm:text-2xl text-white">
         Experiência prática em campanhas e <br className="hidden sm:block" />
         projetos políticos.
       </p>
@@ -45,17 +45,17 @@ const Results = () => {
               />
             </div>
             <p
-              className="text-base md:text-xl text-white text-start"
+              className="text-lg md:text-xl text-white text-start"
               dangerouslySetInnerHTML={{ __html: item.text }}
             />
           </div>
         ))}
       </div>
 
-      <p className="text-base md:text-xl text-white">
+      <p className="text-lg md:text-xl text-white">
         O que diferencia uma campanha não é o volume de conteúdo.
       </p>
-      <b className="text-base md:text-xl">É a estratégia por trás dele.</b>
+      <b className="text-lg md:text-xl">É a estratégia por trás dele.</b>
     </section>
   );
 };

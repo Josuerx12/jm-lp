@@ -38,21 +38,21 @@ const Diagnosis = () => {
               <span className="flex size-10 shrink-0 items-center justify-center rounded-sm bg-[#303030] text-green-system lg:size-12">
                 <Icon size={21} strokeWidth={2} aria-hidden="true" />
               </span>
-              <p className="text-sm text-white/70 lg:text-base">{text}</p>
+              <p className="text-base text-white/70">{text}</p>
             </div>
           ))}
         </div>
       </div>
 
       <div className="mt-7 grid items-center gap-5 border-t border-white/20 pt-6 lg:mt-14 lg:grid-cols-[0.78fr_1.22fr] lg:gap-20 lg:pt-12">
-        <p className="mx-auto max-w-72 text-center text-sm leading-snug text-white/85 lg:mx-0 lg:max-w-sm lg:text-start lg:text-base lg:leading-relaxed">
+        <p className="mx-auto max-w-80 text-center text-base leading-snug text-white/85 lg:mx-0 lg:max-w-sm lg:text-start lg:leading-relaxed">
           Sem diagnóstico, qualquer ação vira tentativa. Por isso, o primeiro
           passo do meu trabalho é entender profundamente o cenário para então
           definir direção.
         </p>
         <a
           href="#contact"
-          className="inline-flex min-h-10 w-full items-center justify-center rounded-md bg-green-system px-6 py-3 text-sm font-semibold text-secondary transition-colors hover:bg-green-system/85 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-green-system lg:min-h-14 lg:max-w-lg lg:justify-self-start lg:px-7 lg:py-4"
+          className="inline-flex min-h-10 w-full items-center justify-center rounded-md bg-green-system px-6 py-3 text-base font-semibold text-secondary lg:text-sm transition-colors hover:bg-green-system/85 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-green-system lg:min-h-14 lg:max-w-lg lg:justify-self-start lg:px-7 lg:py-4"
         >
           Agendar consultoria estratégica
         </a>
@@ -81,25 +81,25 @@ export const DiagnosisCta = () => {
           Se você quer disputar de verdade,
           <br className="hidden sm:block" /> precisa começar antes.
         </h3>
-        <p className="mt-3 text-sm sm:text-base">
+        <p className="mt-3 text-base">
           Campanhas eleitorais competitivas não começam na eleição.
           <br className="hidden sm:block" /> Começam na estratégia.
         </p>
-        <p className="mt-4 text-sm font-semibold">Se você quer:</p>
+        <p className="mt-4 text-base font-semibold sm:text-sm">Se você quer:</p>
         <div className="mx-auto mt-5 grid max-w-3xl gap-2 sm:grid-cols-2">
           {paths.map((path) => (
             <span
               key={path}
-              className="rounded-full bg-[#acd800] px-5 py-2 text-sm"
+              className="rounded-full bg-[#acd800] px-5 py-2 text-base sm:text-sm"
             >
               {path}
             </span>
           ))}
         </div>
-        <p className="mt-7 text-sm">O próximo passo é simples.</p>
+        <p className="mt-7 text-base sm:text-sm">O próximo passo é simples.</p>
         <a
           href="#contact"
-          className="mx-auto mt-5 inline-flex min-h-14 w-full max-w-md items-center justify-center rounded-md bg-secondary px-7 py-4 text-sm font-semibold text-green-system transition-transform hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-secondary"
+          className="mx-auto mt-5 inline-flex min-h-14 w-full max-w-md items-center justify-center rounded-md bg-secondary px-7 py-4 text-base font-semibold text-green-system sm:text-sm transition-transform hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-secondary"
         >
           Agendar consultoria estratégica
         </a>

@@ -58,14 +58,14 @@ const Cases = () => {
               campanhas reais
             </span>
           </h2>
-          <p className="mt-6 max-w-82 text-base leading-relaxed">
+          <p className="mt-6 max-w-82 text-lg leading-relaxed md:text-base">
             Cada campanha possui um cenário, um desafio e uma dinâmica eleitoral
             diferente.
           </p>
 
           <div className="mt-9 max-w-88 rounded-lg bg-[#e9e9e9] p-7 sm:p-9">
             <Target size={30} strokeWidth={2.4} aria-hidden="true" />
-            <p className="mt-4 text-sm leading-relaxed">
+            <p className="mt-4 text-base leading-relaxed md:text-sm">
               Ao longo da trajetória, Jônatas Manhães participou da construção
               estratégica de projetos políticos marcados por posicionamento,
               comunicação e mobilização eleitoral, atuando{" "}
@@ -126,12 +126,12 @@ const Cases = () => {
                     <h3 className="w-full text-[max(24px,8.66cqw)] leading-[1.05] font-bold [font-family:var(--general-font)]!">
                       {item.name}
                     </h3>
-                    <p className="mt-[3.5cqw] max-w-[60.2cqw] text-[max(11px,3.9cqw)] leading-[1.18] font-bold uppercase">
+                    <p className="mt-[3.5cqw] max-w-[60.2cqw] text-[max(13px,3.9cqw)] leading-[1.18] font-bold uppercase">
                       {item.headline}
                     </p>
                     <a
                       href="#contact"
-                      className="mt-[5.5cqw] flex h-[max(44px,15cqw)] w-[71.7cqw] items-center justify-center rounded-[2.4cqw] bg-green-system text-[max(13px,4.33cqw)] leading-[1.18] text-secondary transition-[filter] hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-system"
+                      className="mt-[5.5cqw] flex h-[max(44px,15cqw)] w-[71.7cqw] items-center justify-center rounded-[2.4cqw] bg-green-system text-[max(15px,4.33cqw)] leading-[1.18] text-secondary transition-[filter] hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-system"
                     >
                       Quero acessar
                     </a>

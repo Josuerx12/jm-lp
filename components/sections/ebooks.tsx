@@ -44,12 +44,12 @@ const Ebooks = () => {
           <span className="text-green-system">entenda o caminho.</span>
         </h2>
 
-        <p className="mx-auto mt-5 max-w-xl text-base leading-snug text-white/90 md:text-lg">
+        <p className="mx-auto mt-5 max-w-xl text-lg leading-snug text-white/90 md:text-lg">
           A maioria dos erros políticos nasce antes da eleição começar: no
           posicionamento mal definido, na comunicação sem direção, na ausência
           de narrativa e na falta de leitura do eleitor.
         </p>
-        <p className="mx-auto mt-3 max-w-lg text-base leading-snug text-white/90 md:text-lg">
+        <p className="mx-auto mt-3 max-w-lg text-lg leading-snug text-white/90 md:text-lg">
           Os e-books foram criados para ajudar você a enxergar esses pontos{" "}
           <strong className="text-green-system">com mais clareza.</strong>
         </p>

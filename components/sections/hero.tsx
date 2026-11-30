@@ -20,7 +20,7 @@ const Hero = () => {
           para <br className="hidden sm:block" /> quem quer vencer o jogo antes
           da eleição começar
         </h1>
-        <p className="mt-6 text-base text-center lg:text-start leading-relaxed sm:text-xl md:text-2xl text-white">
+        <p className="mt-6 text-lg text-center lg:text-start leading-relaxed sm:text-xl md:text-2xl text-white">
           Consultoria estratégica para pré-candidatos, candidatos e mandatos que
           precisam estruturar comunicação, narrativa e mobilização eleitoral com
           método, clareza e direção.

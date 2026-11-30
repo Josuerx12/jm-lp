@@ -30,7 +30,7 @@ const EbookCard = ({ ebook }: { ebook: Ebook }) => {
           />
         </div>
 
-        <h3 className="mt-5 max-w-64 text-center text-base leading-tight font-medium sm:text-lg">
+        <h3 className="mt-5 max-w-64 text-center text-lg leading-tight font-medium">
           {ebook.title}
         </h3>
 
@@ -39,7 +39,7 @@ const EbookCard = ({ ebook }: { ebook: Ebook }) => {
           onClick={handleOpenMoreAbout}
           aria-expanded={openMoreAbout}
           aria-controls={detailsId}
-          className="mt-4 w-fit mx-auto inline-flex items-center gap-1.5 self-start text-xs text-white/35 transition-colors hover:text-white/70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-system sm:text-sm"
+          className="mt-4 w-fit mx-auto inline-flex items-center gap-1.5 self-start text-sm text-white/35 transition-colors hover:text-white/70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-system"
         >
           <ChevronDown
             size={15}
@@ -60,7 +60,7 @@ const EbookCard = ({ ebook }: { ebook: Ebook }) => {
           }`}
         >
           <div className="overflow-hidden">
-            <div className="mx-auto flex max-w-72 flex-col gap-5 pb-6 text-center text-sm leading-[1.3] text-white/65 sm:text-base">
+            <div className="mx-auto flex max-w-72 flex-col gap-5 pb-6 text-center text-base leading-[1.3] text-white/65">
               <p>{ebook.description}</p>
               <p>
                 <strong className="font-semibold text-green-system">
@@ -74,7 +74,7 @@ const EbookCard = ({ ebook }: { ebook: Ebook }) => {
 
         <a
           href={ebook.purchaseUrl}
-          className="mt-auto flex min-h-12 w-full items-center justify-center rounded-full bg-green-system px-6 py-3 text-base font-semibold text-secondary transition-transform hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-green-system"
+          className="mt-auto flex min-h-12 w-full items-center justify-center rounded-full bg-green-system px-6 py-3 text-lg font-semibold md:text-base text-secondary transition-transform hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-green-system"
         >
           Comprar e-book
         </a>

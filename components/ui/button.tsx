@@ -7,7 +7,7 @@ export interface ButtonProps
 }
 
 const baseStyles =
-  "min-h-12 px-5 py-3.5 text-base sm:px-8 sm:py-5 sm:text-xl border border-(--color-green) rounded-bl-2xl rounded-tr-2xl font-semibold bg-(--color-green) text-(--button-text-color) hover:bg-(--color-green)/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-green)";
+  "min-h-12 px-5 py-3.5 text-lg sm:px-8 sm:py-5 sm:text-xl border border-(--color-green) rounded-bl-2xl rounded-tr-2xl font-semibold bg-(--color-green) text-(--button-text-color) hover:bg-(--color-green)/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-green)";
 
 const Button = (props: ButtonProps) => {
   const {

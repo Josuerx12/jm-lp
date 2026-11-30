@@ -76,7 +76,7 @@ const Footer = () => {
         </div>
       </section>
 
-      <div className="border-t border-white/10 py-4 text-center text-xs text-white/45">
+      <div className="border-t border-white/10 py-4 text-center text-sm text-white/45 md:text-xs">
         © {new Date().getFullYear()} {site.name}. Todos os direitos reservados.
       </div>
     </footer>

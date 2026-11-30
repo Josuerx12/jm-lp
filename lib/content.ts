@@ -11,15 +11,23 @@ export type Case = {
   imagePosition: string;
   /** largura / altura do arquivo original */
   imageAspect: number;
+  /** Ano da eleição do case — define a ordem de exibição (mais recente primeiro). */
+  year: number;
 };
 
-export const cases: Case[] = [
+/**
+ * Para adicionar um case, basta incluir um item aqui com o `year` da eleição:
+ * a ordem exibida é calculada em `cases` (mais recente → mais antigo). Cases
+ * do mesmo ano mantêm a ordem em que aparecem nesta lista.
+ */
+const caseList: Case[] = [
   {
     name: "Kassiano Tavares",
     headline: "De 1.546 a 5.790 votos: o resultado começou antes da campanha.",
     imagePath: "/cases/kassiano.jpg",
     imagePosition: "58% center",
     imageAspect: 1440 / 962,
+    year: 2024,
   },
   {
     name: "Thamires Rangel",
@@ -28,6 +36,7 @@ export const cases: Case[] = [
     imagePath: "/cases/thamires.jpg",
     imagePosition: "48% center",
     imageAspect: 1440 / 960,
+    year: 2024,
   },
   {
     name: "Thiago Rangel",
@@ -35,6 +44,7 @@ export const cases: Case[] = [
     imagePath: "/cases/thiago.jpg",
     imagePosition: "50% center",
     imageAspect: 2048 / 1367,
+    year: 2022,
   },
   {
     name: "Delegada Madeleine",
@@ -42,6 +52,7 @@ export const cases: Case[] = [
     imagePath: "/cases/madeleine.jpg",
     imagePosition: "45% center",
     imageAspect: 1280 / 853,
+    year: 2026,
   },
   {
     name: "Mirian Porto",
@@ -50,8 +61,11 @@ export const cases: Case[] = [
     imagePath: "/cases/mirian.jpg",
     imagePosition: "center top",
     imageAspect: 2731 / 4096,
+    year: 2026,
   },
 ];
+
+export const cases: Case[] = [...caseList].sort((a, b) => b.year - a.year);
 
 export type Ebook = {
   slug: string;

@@ -13,17 +13,17 @@ const strategies = [
 
 const Strategy = () => {
   return (
-    <section className="min-h-screen relative flex flex-col items-center justify-center text-center">
+    <section className="md:min-h-screen relative flex flex-col items-center justify-center text-center">
       <div className="flex flex-col gap-4 items-center">
         <h2 className="text-2xl max-w-3xl sm:text-3xl md:text-4xl font-bold text-white text-center">
           Política não se vence com intenção. <br className="hidden sm:block" />
           <span className="text-(--color-green)">Se vence com estrutura.</span>
         </h2>
-        <p className="max-w-2xl text-base sm:text-xl md:text-2xl text-white">
+        <p className="max-w-2xl text-lg sm:text-xl md:text-2xl text-white">
           A maioria dos projetos políticos não fracassa por falta de vontade.
           Fracassa por falta de direção.
         </p>
-        <p className="max-w-2xl text-base sm:text-lg md:text-xl text-white">
+        <p className="max-w-2xl text-lg md:text-xl text-white">
           Sem estratégia, o que acontece é previsível:
         </p>
       </div>
@@ -54,10 +54,10 @@ const Strategy = () => {
       </div>
 
       <div className="flex w-full flex-col gap-4 sm:w-auto sm:flex-row sm:justify-around sm:gap-20 sm:items-center">
-        <p className="font-semibold sm:text-lg md:text-xl text-center sm:text-start">
+        <p className="text-lg font-semibold md:text-xl text-center sm:text-start">
           E no final, voto não vem.
         </p>
-        <p className="max-w-sm sm:max-w-xs sm:text-lg md:text-xl text-center sm:text-start">
+        <p className="max-w-sm text-lg sm:max-w-xs md:text-xl text-center sm:text-start">
           Estratégia política não é opcional.
           <br />É o que separa quem participa de quem disputa de verdade.
         </p>

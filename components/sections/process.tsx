@@ -11,7 +11,7 @@ const Process = () => {
           <br className="hidden sm:block" />O problema é que a maioria ignora
           isso.
         </h2>
-        <p className="text-base sm:text-xl md:text-2xl mt-6">
+        <p className="text-lg sm:text-xl md:text-2xl mt-6">
           Minha metodologia está organizada em três etapas:
         </p>
       </div>
@@ -34,7 +34,7 @@ const Process = () => {
                 {item.title}
               </h3>
 
-              <p className="max-w-3xs text-sm sm:text-base lg:text-lg text-primary text-center">
+              <p className="max-w-3xs text-base lg:text-lg text-primary text-center">
                 {item.description}
               </p>
             </div>
@@ -42,9 +42,11 @@ const Process = () => {
         ))}
       </div>
 
-      <p className="font-semibold md:text-xl text-center">Isso não é teoria.</p>
+      <p className="text-lg font-semibold md:text-xl text-center">
+        Isso não é teoria.
+      </p>
 
-      <p className="md:text-xl text-center">
+      <p className="text-lg md:text-xl text-center">
         É a dinâmica real de campanhas que funcionam.
       </p>
     </section>

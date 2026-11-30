@@ -37,7 +37,7 @@ export default function Home() {
         <div className="min-h-screen bg-[url('/images/bg/bg1-mobile.webp')] lg:bg-[url('/images/bg/bg1.webp')] bg-cover bg-no-repeat bg-center">
           <Hero />
         </div>
-        <div className="min-h-screen py-20 md:py-32 bg-linear-to-b from-[#060606] to-[#0B0B0B]">
+        <div className="pt-8 pb-20 md:min-h-screen md:py-32 bg-linear-to-b from-[#060606] to-[#0B0B0B]">
           <Strategy />
         </div>
         <div className="min-h-[434.8vw] bg-black bg-[url('/images/bg/bg-2-3-mobile.webp')] bg-[length:100%_auto] bg-top bg-no-repeat lg:min-h-screen lg:bg-[url('/images/bg/bg2.webp')] lg:bg-cover lg:bg-center">
