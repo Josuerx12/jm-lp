@@ -1,11 +1,14 @@
 "use client";
 
 import useEmblaCarousel from "embla-carousel-react";
-import { ChevronLeft, ChevronRight, Target } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, Target } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 
 import { cases } from "@/lib/content";
+
+const casePath = (slug: string) => `/cases/${slug}`;
 
 const CARD_ASPECT = 462 / 790;
 
@@ -75,6 +78,14 @@ const Cases = () => {
               </strong>
             </p>
           </div>
+
+          <Link
+            href="/cases"
+            className="mt-7 inline-flex items-center gap-2 font-semibold underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary"
+          >
+            Ver todos os cases em ordem cronológica
+            <ArrowRight size={18} aria-hidden="true" />
+          </Link>
         </div>
 
         <div className="min-w-0">
@@ -129,12 +140,13 @@ const Cases = () => {
                     <p className="mt-[3.5cqw] max-w-[60.2cqw] text-[max(13px,3.9cqw)] leading-[1.18] font-bold uppercase">
                       {item.headline}
                     </p>
-                    <a
-                      href="#contact"
+                    <Link
+                      href={casePath(item.slug)}
+                      aria-label={`Ler o case de ${item.name}`}
                       className="mt-[5.5cqw] flex h-[max(44px,15cqw)] w-[71.7cqw] items-center justify-center rounded-[2.4cqw] bg-green-system text-[max(15px,4.33cqw)] leading-[1.18] text-secondary transition-[filter] hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-system"
                     >
                       Quero acessar
-                    </a>
+                    </Link>
                   </div>
                 </article>
               ))}

@@ -1,3 +1,4 @@
+import { casePath } from "@/lib/cases";
 import { audiences, cases, ebooks, services } from "@/lib/content";
 import { absoluteUrl, sameAs, site } from "@/lib/site";
 
@@ -105,7 +106,7 @@ const JsonLd = () => {
           name: `Case: ${item.name}`,
           abstract: item.headline,
           image: absoluteUrl(item.imagePath),
-          url: absoluteUrl("/#cases"),
+          url: absoluteUrl(casePath(item.slug)),
         })),
       },
       ...ebooks.map((ebook) => ({

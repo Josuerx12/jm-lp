@@ -1,7 +1,7 @@
 import { ChevronDown } from "lucide-react";
 import Image from "next/image";
 import { preload } from "react-dom";
-
+import SiteHeader from "@/components/layout/site-header";
 import About from "@/components/sections/about";
 import Articles from "@/components/sections/articles";
 import Cases from "@/components/sections/cases";
@@ -14,6 +14,14 @@ import Results from "@/components/sections/results";
 import Strategy from "@/components/sections/strategy";
 import JsonLd from "@/components/seo/json-ld";
 import { features } from "@/lib/site";
+
+const navLinks = [
+  { href: "#sobre", label: "Sobre" },
+  { href: "#process", label: "Método" },
+  { href: "#cases", label: "Cases" },
+  { href: "#ebooks", label: "E-books" },
+  { href: "#diagnosis", label: "Diagnóstico" },
+];
 
 export default function Home() {
   // Background do hero é o LCP: preload de uma versão por breakpoint (lg = 1024px)
@@ -33,6 +41,11 @@ export default function Home() {
   return (
     <>
       <JsonLd />
+      <SiteHeader
+        links={navLinks}
+        cta={{ href: "#contact", label: "Agendar consultoria" }}
+        revealAfterHero
+      />
       <main>
         <div className="min-h-screen bg-[url('/images/bg/bg1-mobile.webp')] lg:bg-[url('/images/bg/bg1.webp')] bg-cover bg-no-repeat bg-center">
           <Hero />
@@ -40,7 +53,10 @@ export default function Home() {
         <div className="pt-8 pb-20 md:min-h-screen md:py-32 bg-linear-to-b from-[#060606] to-[#0B0B0B]">
           <Strategy />
         </div>
-        <div className="min-h-[434.8vw] bg-black bg-[url('/images/bg/bg-2-3-mobile.webp')] bg-[length:100%_auto] bg-top bg-no-repeat lg:min-h-screen lg:bg-[url('/images/bg/bg2.webp')] lg:bg-cover lg:bg-center">
+        <div
+          id="sobre"
+          className="min-h-[434.8vw] bg-black bg-[url('/images/bg/bg-2-3-mobile.webp')] bg-[length:100%_auto] bg-top bg-no-repeat lg:min-h-screen lg:bg-[url('/images/bg/bg2.webp')] lg:bg-cover lg:bg-center"
+        >
           <About />
         </div>
         <div

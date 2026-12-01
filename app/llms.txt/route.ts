@@ -1,10 +1,5 @@
-import {
-  audiences,
-  cases,
-  ebooks,
-  processSteps,
-  services,
-} from "@/lib/content";
+import { casePath, caseStudies } from "@/lib/cases";
+import { audiences, ebooks, processSteps, services } from "@/lib/content";
 import { absoluteUrl, sameAs, site } from "@/lib/site";
 
 export const dynamic = "force-static";
@@ -46,7 +41,7 @@ Antes de qualquer estratégia, o trabalho começa por um diagnóstico do cenári
 
 ## Cases
 
-${list(cases.map((item) => `**${item.name}:** ${item.headline}`))}
+${list(caseStudies.map((study) => `[${study.card.name} (${study.office}, ${study.card.year})](${absoluteUrl(casePath(study.slug))}): ${study.card.headline} ${study.seo.description}`))}
 
 ## E-books
 
@@ -62,7 +57,7 @@ ${sameAs.map((url) => `- Perfil: ${url}`).join("\n")}
 ## Páginas
 
 - [Página inicial](${absoluteUrl("/")}): apresentação, serviços, metodologia, resultados, cases, e-books e contato.
-- [Cases](${absoluteUrl("/#cases")}): campanhas reais com estratégia de ${site.name}.
+- [Cases](${absoluteUrl("/cases")}): campanhas reais com estratégia de ${site.name}, em ordem cronológica.
 - [E-books](${absoluteUrl("/#ebooks")}): materiais sobre pré-campanha e estratégia política.
 - [Sitemap](${absoluteUrl("/sitemap.xml")})
 `;

@@ -45,7 +45,7 @@ export const site = {
     // TODO: preencher com os links reais. Enquanto vazios, o footer aponta
     // para #contact e os perfis ficam fora do JSON-LD (sameAs).
     whatsapp: "", // ex.: https://wa.me/5522999999999
-    instagram: "", // ex.: https://www.instagram.com/jonatasmanhaes
+    instagram: "https://www.instagram.com/jonatasmanhaes/",
   },
 } as const;
 

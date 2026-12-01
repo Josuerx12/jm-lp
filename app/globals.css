@@ -61,3 +61,65 @@ section {
 hr {
   border-color: #ffffffa9;
 }
+
+/* Âncoras não ficam escondidas atrás do header fixo */
+[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+/*
+ * Tons das seções das páginas de case. Os componentes em components/cases
+ * usam apenas estas variáveis, então o mesmo bloco funciona em qualquer fundo.
+ */
+.tone-dark {
+  --c-fg: #ffffff;
+  --c-muted: rgb(255 255 255 / 0.74);
+  --c-surface: #141414;
+  --c-surface-strong: #1d1d1d;
+  --c-border: rgb(255 255 255 / 0.12);
+  --c-number: var(--green);
+  --c-line: var(--green);
+  --c-chip-bg: rgb(215 255 56 / 0.1);
+  --c-chip-fg: var(--green);
+  --c-mark-bg: transparent;
+  --c-mark-fg: var(--green);
+  color: var(--c-fg);
+}
+
+.tone-light {
+  --c-fg: #0e0e0e;
+  --c-muted: rgb(14 14 14 / 0.76);
+  --c-surface: #e7e7e7;
+  --c-surface-strong: #dcdcdc;
+  --c-border: rgb(14 14 14 / 0.14);
+  --c-number: #0e0e0e;
+  --c-line: #0e0e0e;
+  --c-chip-bg: #0e0e0e;
+  --c-chip-fg: var(--green);
+  --c-mark-bg: var(--green);
+  --c-mark-fg: #0e0e0e;
+  color: var(--c-fg);
+}
+
+.tone-accent {
+  --c-fg: #0e0e0e;
+  --c-muted: rgb(14 14 14 / 0.8);
+  --c-surface: rgb(14 14 14 / 0.07);
+  --c-surface-strong: rgb(14 14 14 / 0.12);
+  --c-border: rgb(14 14 14 / 0.2);
+  --c-number: #0e0e0e;
+  --c-line: #0e0e0e;
+  --c-chip-bg: #0e0e0e;
+  --c-chip-fg: var(--green);
+  --c-mark-bg: #0e0e0e;
+  --c-mark-fg: var(--green);
+  color: var(--c-fg);
+}
+
+.case-mark {
+  color: var(--c-mark-fg);
+  background: var(--c-mark-bg);
+  padding-inline: 0.12em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}

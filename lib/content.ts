@@ -5,6 +5,8 @@
  */
 
 export type Case = {
+  /** Slug da página do case: /cases/<slug> (conteúdo em lib/cases/data). */
+  slug: string;
   name: string;
   headline: string;
   imagePath: `/cases/${string}`;
@@ -22,6 +24,7 @@ export type Case = {
  */
 const caseList: Case[] = [
   {
+    slug: "kassiano-tavares",
     name: "Kassiano Tavares",
     headline: "De 1.546 a 5.790 votos: o resultado começou antes da campanha.",
     imagePath: "/cases/kassiano.jpg",
@@ -30,6 +33,7 @@ const caseList: Case[] = [
     year: 2024,
   },
   {
+    slug: "thamires-rangel",
     name: "Thamires Rangel",
     headline:
       "Disseram que era cedo demais. Ela se tornou a vereadora mais jovem do Brasil.",
@@ -39,6 +43,7 @@ const caseList: Case[] = [
     year: 2024,
   },
   {
+    slug: "thiago-rangel",
     name: "Thiago Rangel",
     headline: "De um mandato recente a uma vitória estadual.",
     imagePath: "/cases/thiago.jpg",
@@ -47,6 +52,7 @@ const caseList: Case[] = [
     year: 2022,
   },
   {
+    slug: "delegada-madeleine",
     name: "Delegada Madeleine",
     headline: "Nem toda derrota eleitoral significa o fim de uma trajetória.",
     imagePath: "/cases/madeleine.jpg",
@@ -55,6 +61,7 @@ const caseList: Case[] = [
     year: 2026,
   },
   {
+    slug: "mirian-porto",
     name: "Mirian Porto",
     headline:
       "De uma trajetória municipal a um projeto de representação estadual.",
