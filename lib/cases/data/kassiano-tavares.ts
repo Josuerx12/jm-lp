@@ -38,6 +38,7 @@ export const kassianoTavares: CaseStudy = {
       title: "Kassiano Tavares",
       text: "Comunicação de mandato e reeleição",
     },
+    image: { src: "/cases/kassiano-tavares/fotos/01-hero.jpg" },
   },
   stats: [
     { label: "2020", value: "1.546", text: "votos" },
@@ -82,7 +83,8 @@ export const kassianoTavares: CaseStudy = {
                 "02-cenario.jpg",
                 "Atuação parlamentar e presença nas comunidades.",
                 {
-                  hint: "Registro de presença comunitária ou atividade do mandato",
+                  shape: "square",
+                  description: "Kassiano Tavares acompanha obra em via pública",
                 },
               ),
             },
@@ -179,7 +181,9 @@ export const kassianoTavares: CaseStudy = {
               item: photo(
                 "03-mandato-2023.jpg",
                 "Comunicação de mandato: registros anteriores à campanha eleitoral.",
-                { hint: "Registro da comunicação de mandato em 2023" },
+                {
+                  description: "Kassiano Tavares conversa com moradores na rua",
+                },
               ),
             },
           ],
@@ -245,7 +249,7 @@ export const kassianoTavares: CaseStudy = {
                 "04-conceito-caroneiros.jpg",
                 "Registro de material criativo desenvolvido durante a campanha.",
                 {
-                  hint: "Peça ou registro original do conceito dos caroneiros",
+                  description: "Kassiano Tavares celebrado por apoiadores",
                 },
               ),
             },
@@ -310,12 +314,32 @@ export const kassianoTavares: CaseStudy = {
           type: "gallery",
           columns: 3,
           items: [
-            photo("05-territorio.jpg", "Atuação no território"),
-            photo("06-agenda.jpg", "Registros de agenda"),
-            photo("07-bastidores.jpg", "Bastidores da comunicação"),
-            photo("08-identidade.jpg", "Identidade visual e peças digitais"),
-            photo("09-materiais.jpg", "Materiais da campanha"),
-            photo("10-equipe.jpg", "Equipe e registros do projeto"),
+            photo("05-territorio.jpg", "Atuação no território", {
+              shape: "square",
+              description: "Acompanhamento de obra no bairro",
+            }),
+            photo("06-agenda.jpg", "Registros de agenda", {
+              shape: "square",
+              description: "Visita de porta em porta aos moradores",
+            }),
+            photo("07-bastidores.jpg", "Bastidor de sessão", {
+              shape: "square",
+              description: "Kassiano Tavares no plenário da Câmara Municipal",
+            }),
+            photo("08-identidade.jpg", "Identidade visual e peças digitais", {
+              shape: "square",
+              fit: "contain",
+              description: "Peça de campanha para as redes sociais",
+            }),
+            photo("09-materiais.jpg", "Materiais da campanha", {
+              shape: "square",
+              fit: "contain",
+              description: "Peça de campanha com o número 11111",
+            }),
+            photo("10-equipe.jpg", "Mandato atuante", {
+              shape: "square",
+              description: "Pronunciamento na tribuna da Câmara Municipal",
+            }),
           ],
         },
         { type: "subheading", text: "Produções audiovisuais" },
@@ -323,8 +347,12 @@ export const kassianoTavares: CaseStudy = {
           type: "gallery",
           columns: 2,
           items: [
-            video("01-video-campanha.mp4", "Vídeo institucional da campanha"),
-            video("02-bastidores.mp4", "Conteúdo audiovisual e bastidores"),
+            video("01-video-campanha.mp4", "Vídeo institucional da campanha", {
+              shape: "vertical",
+            }),
+            video("02-bastidores.mp4", "Conteúdo audiovisual e bastidores", {
+              shape: "vertical",
+            }),
           ],
         },
       ],

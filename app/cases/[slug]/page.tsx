@@ -15,6 +15,7 @@ import {
   getAdjacentCases,
   getCaseStudy,
 } from "@/lib/cases";
+import { casePhotos } from "@/lib/cases/media-files";
 import { absoluteUrl, site } from "@/lib/site";
 
 export const dynamicParams = false;
@@ -78,7 +79,13 @@ const caseGraph = (study: CaseEntry) => {
         headline: study.seo.title,
         alternativeHeadline: plainText(study.hero.title),
         description: study.seo.description,
-        image: [absoluteUrl(study.card.imagePath)],
+        image: casePhotos(study).map((photo) => ({
+          "@type": "ImageObject",
+          url: absoluteUrl(photo.src),
+          contentUrl: absoluteUrl(photo.src),
+          caption: photo.caption,
+          creditText: site.name,
+        })),
         datePublished: study.publishedAt,
         dateModified: study.publishedAt,
         inLanguage: site.language,

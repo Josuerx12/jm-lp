@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 
 import { casePath, caseStudies } from "@/lib/cases";
+import { casePhotos } from "@/lib/cases/media-files";
 import { cases, ebooks } from "@/lib/content";
 import { absoluteUrl } from "@/lib/site";
 
@@ -29,7 +30,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(study.publishedAt),
       changeFrequency: "yearly" as const,
       priority: 0.7,
-      images: [absoluteUrl(study.card.imagePath)],
+      // Todas as fotos publicadas do case (sitemap de imagens do Google).
+      images: casePhotos(study).map((photo) => absoluteUrl(photo.src)),
     })),
   ];
 }

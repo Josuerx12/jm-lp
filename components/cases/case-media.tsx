@@ -1,30 +1,8 @@
-import { existsSync } from "node:fs";
-import path from "node:path";
 import { Camera, Clapperboard } from "lucide-react";
 
+import { resolveLocalSrc } from "@/lib/cases/media-files";
 import type { CaseMedia, MediaShape } from "@/lib/cases/types";
 import ZoomImage from "./zoom-image";
-
-const PHOTO_EXTENSIONS = [".jpg", ".jpeg", ".png", ".webp"];
-
-/**
- * Procura o arquivo em public/. Fotos aceitam jpg/jpeg/png/webp com o mesmo
- * nome-base, então basta soltar o arquivo na pasta do case. A verificação
- * roda no build (páginas estáticas): ao adicionar mídias, faça novo deploy.
- */
-const resolveLocalSrc = (media: CaseMedia) => {
-  const exists = (src: string) =>
-    existsSync(path.join(process.cwd(), "public", src));
-
-  if (exists(media.src)) return media.src;
-  if (media.type !== "photo") return null;
-
-  const base = media.src.replace(/\.[a-z0-9]+$/i, "");
-  for (const extension of PHOTO_EXTENSIONS) {
-    if (exists(`${base}${extension}`)) return `${base}${extension}`;
-  }
-  return null;
-};
 
 const youtubeEmbedUrl = (url: string) => {
   const id =
