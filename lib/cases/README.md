@@ -24,8 +24,16 @@ Os nomes dos arquivos são os mesmos do LEIA-ME de cada pacote original
 (ex.: `public/cases/kassiano-tavares/fotos/02-cenario.jpg`). Em `next dev`, o
 espaço indicativo mostra o caminho esperado.
 
-A foto do hero de cada case é a capa já usada no card da home
-(`public/cases/<nome>.jpg`).
+A foto do hero de cada case é, por padrão, a capa já usada no card da home
+(`public/cases/<nome>.jpg`). Para usar outra, defina `hero.image` no arquivo de
+dados (ex.: `public/cases/delegada-madeleine/fotos/01-hero.jpg`).
+
+### Otimização
+
+O `next/image` já redimensiona e entrega AVIF/WebP no tamanho de cada tela.
+Antes de adicionar fotos, mesmo assim, limite o lado maior a ~2000px, aplique a
+rotação EXIF e remova metadados (fotos de celular/HEIC chegam com 4–6 MB e
+rotação só no EXIF). HEIC não é suportado: converta para JPG.
 
 ## YouTube no lugar de MP4
 

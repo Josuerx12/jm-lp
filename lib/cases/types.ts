@@ -178,6 +178,11 @@ export type CaseStudy = {
     primaryAction: { label: string; href: `#${string}` };
     secondaryAction?: { label: string; href: `#${string}` };
     caption: { title: string; text: string };
+    /**
+     * Foto própria do hero (caminho relativo a public/). Sem ela, o hero usa a
+     * capa do card da home (`imagePath` em lib/content.ts).
+     */
+    image?: { src: string; position?: string };
   };
   stats: CaseStat[];
   sections: CaseSection[];

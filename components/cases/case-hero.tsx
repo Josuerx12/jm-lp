@@ -95,12 +95,14 @@ const CaseHero = ({ study }: { study: CaseEntry }) => {
             <MediaFrame
               media={{
                 type: "photo",
-                src: card.imagePath,
+                src: hero.image?.src ?? card.imagePath,
                 title: card.name,
                 description: hero.caption.text,
                 shape: "portrait",
               }}
-              objectPosition={card.imagePosition}
+              objectPosition={
+                hero.image ? hero.image.position : card.imagePosition
+              }
               sizes="(max-width: 1024px) 448px, 40vw"
               preload
               className="rounded-[2rem]"

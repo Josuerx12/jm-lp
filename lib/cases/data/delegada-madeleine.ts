@@ -48,6 +48,7 @@ export const delegadaMadeleine: CaseStudy = {
       title: "Delegada Madeleine",
       text: "Fotografia oficial da campanha de 2026",
     },
+    image: { src: "/cases/delegada-madeleine/fotos/01-hero.jpg" },
   },
   stats: [
     {
@@ -96,10 +97,9 @@ export const delegadaMadeleine: CaseStudy = {
               type: "media",
               item: photo(
                 "02-carreira.jpg",
-                "Uma carreira anterior à política",
+                "Uma história anterior à política",
                 {
-                  description:
-                    "Registro profissional autorizado da Polícia Civil",
+                  description: "Registro da infância, com a família",
                 },
               ),
             },
@@ -205,16 +205,17 @@ export const delegadaMadeleine: CaseStudy = {
             {
               type: "media",
               item: photo("03-origem.jpg", "Raízes em Campos", {
-                description: "Registro pessoal ou da cidade de origem",
+                shape: "square",
+                description: "Fotografia familiar autorizada",
               }),
             },
             {
               type: "gallery",
               columns: 2,
               items: [
-                photo("04-familia.jpg", "História pessoal", {
+                photo("04-familia.jpg", "Atuação institucional", {
                   shape: "portrait",
-                  description: "Fotografia familiar autorizada",
+                  description: "Coletiva de imprensa da Polícia Civil",
                 }),
                 photo("05-deam.jpg", "Experiência na DEAM", {
                   shape: "portrait",
@@ -262,7 +263,10 @@ export const delegadaMadeleine: CaseStudy = {
               media: photo(
                 "08-capitulo-aprendizado.jpg",
                 "Conhecimento e responsabilidade",
-                { description: "Registro original correspondente ao capítulo" },
+                {
+                  shape: "portrait",
+                  description: "Registro original correspondente ao capítulo",
+                },
               ),
             },
             {
@@ -308,6 +312,7 @@ export const delegadaMadeleine: CaseStudy = {
                 "11-seguranca.jpg",
                 "Segurança pública e legislação",
                 {
+                  shape: "portrait",
                   description: "Material original da campanha sobre o tema",
                 },
               ),
@@ -317,6 +322,7 @@ export const delegadaMadeleine: CaseStudy = {
               title: "Mulheres e famílias",
               text: "Violência, atendimento às vítimas, proteção das crianças e políticas públicas destinadas às famílias.",
               media: photo("12-protecao.jpg", "Mulheres e famílias", {
+                shape: "portrait",
                 description: "Material original da campanha sobre o tema",
               }),
             },
@@ -328,6 +334,7 @@ export const delegadaMadeleine: CaseStudy = {
                 "13-desenvolvimento.jpg",
                 "Desenvolvimento do interior",
                 {
+                  shape: "portrait",
                   description: "Material original da campanha sobre o tema",
                 },
               ),
@@ -403,6 +410,7 @@ export const delegadaMadeleine: CaseStudy = {
             {
               type: "media",
               item: photo("14-bastidores.jpg", "Direção e produção", {
+                shape: "portrait",
                 description: "Registro original dos bastidores de gravação",
               }),
             },
@@ -412,11 +420,13 @@ export const delegadaMadeleine: CaseStudy = {
           type: "gallery",
           columns: 2,
           items: [
-            video("01-video-institucional.mp4", "Vídeo produzido", {
-              description: "Filme institucional ou entrevista original",
+            video("01-lyric-video.mp4", "Lyric video", {
+              shape: "vertical",
+              description: "Produção audiovisual original da campanha",
             }),
-            video("02-registros-espontaneos.mp4", "Comunicação espontânea", {
-              description: "Compilação original de registros de campanha",
+            video("02-projetos-brasilia.mp4", "Projetos em Brasília", {
+              shape: "vertical",
+              description: "Vídeo produzido sobre a atuação legislativa",
             }),
           ],
         },
@@ -509,30 +519,15 @@ export const delegadaMadeleine: CaseStudy = {
               fit: "contain",
               description: "Peça original da identidade da campanha",
             }),
-            photo("17-materiais-impressos.jpg", "Materiais impressos", {
+            photo("17-conteudos-digitais.jpg", "Conteúdos digitais", {
               fit: "contain",
-              description: "Registro das peças originais",
+              description: "Peças originais das redes sociais",
             }),
             photo("18-visitas.jpg", "Visitas e conversas", {
               description: "Registro de agenda presencial",
             }),
             photo("19-reunioes.jpg", "Reuniões", {
-              description: "Fotografia original de reunião",
-            }),
-            photo("20-equipe.jpg", "Equipe de comunicação", {
-              description: "Bastidores do trabalho profissional",
-            }),
-            photo("21-producao.jpg", "Produção audiovisual", {
-              description: "Registro original de gravação",
-            }),
-            photo("22-repercussao.jpg", "Repercussão", {
-              fit: "contain",
-              description:
-                "Registro jornalístico ou material de arquivo autorizado",
-            }),
-            photo("23-cards.jpg", "Conteúdos digitais", {
-              fit: "contain",
-              description: "Peças originais das redes sociais",
+              description: "Fotografia original de encontro com apoiadores",
             }),
           ],
         },
@@ -556,9 +551,9 @@ export const delegadaMadeleine: CaseStudy = {
               shape: "vertical",
               description: "Reel original de campanha",
             }),
-            video("06-bastidores.mp4", "Bastidores", {
+            video("06-agenda.mp4", "Agenda de rua", {
               shape: "vertical",
-              description: "Registro vertical original",
+              description: "Registro vertical original das agendas",
             }),
           ],
         },
