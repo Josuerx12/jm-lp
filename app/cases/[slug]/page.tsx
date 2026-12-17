@@ -16,7 +16,7 @@ import {
   getCaseStudy,
 } from "@/lib/cases";
 import { casePhotos } from "@/lib/cases/media-files";
-import { absoluteUrl, site } from "@/lib/site";
+import { absoluteUrl, contactCta, site } from "@/lib/site";
 
 export const dynamicParams = false;
 
@@ -145,7 +145,7 @@ export default async function CasePage({ params }: PageProps<"/cases/[slug]">) {
       <StructuredData data={caseGraph(study)} />
       <SiteHeader
         links={study.nav}
-        cta={{ href: "#contato", label: "Fale comigo" }}
+        cta={contactCta}
         progress
       />
       <main id="conteudo">
