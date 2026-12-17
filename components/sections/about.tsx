@@ -14,11 +14,14 @@ const About = () => {
           aria-hidden="true"
           width={250}
           height={500}
-          className="z-40! pointer-events-none rotate-25"
+          className="motion-float z-40! pointer-events-none rotate-25"
         />
       </div>
 
-      <div className="pt-[108vw] text-center md:py-32 md:text-start lg:pt-32">
+      <div
+        data-reveal="stagger"
+        className="pt-[108vw] text-center md:py-32 md:text-start lg:pt-32"
+      >
         <h2 className="mx-auto max-w-md text-2xl text-white md:mx-0 md:text-3xl lg:text-4xl">
           Quem é Jônatas Manhães
         </h2>
@@ -29,7 +32,10 @@ const About = () => {
           com:
         </p>
 
-        <div className="mx-auto mt-5 grid max-w-72 grid-cols-1 gap-2 md:mx-0 md:mt-6 md:max-w-137.5 md:grid-cols-2 md:gap-4">
+        <div
+          data-reveal="stagger"
+          className="mx-auto mt-5 grid max-w-72 grid-cols-1 gap-2 md:mx-0 md:mt-6 md:max-w-137.5 md:grid-cols-2 md:gap-4"
+        >
           {audiences.map((content) => (
             <Button
               className="min-h-9! rounded-full! px-3! py-1.5! text-sm! text-(--color-green)! md:min-h-12! md:px-4! md:py-2! md:text-sm!"
@@ -65,7 +71,10 @@ const About = () => {
       <hr className="my-10 hidden md:block md:my-16" />
 
       <div className="mt-16 mb-16 flex flex-col items-center gap-2.5 md:mt-0 md:items-stretch md:gap-6 lg:mb-0 lg:flex-row lg:items-start lg:gap-10">
-        <div className="relative flex w-[84%] items-center justify-center rounded border border-[#1C1C1C] bg-linear-to-r from-[#171717] to-[#080808] p-4 md:w-full md:p-10 lg:min-h-125 lg:max-w-md">
+        <div
+          data-reveal="left"
+          className="relative flex w-[84%] items-center justify-center rounded border border-[#1C1C1C] bg-linear-to-r from-[#171717] to-[#080808] p-4 md:w-full md:p-10 lg:min-h-125 lg:max-w-md"
+        >
           <div className="absolute -top-2.5 left-5 h-5 w-16 rounded bg-(--color-green) shadow-[0_0_2px_var(--color-green),0_0_8px_var(--color-green),0_0_20px_var(--color-green)] md:-top-4 md:left-10 md:h-9 md:w-28" />
           <div className="flex items-start h-full gap-4">
             <div className="flex flex-col gap-2 md:gap-4">
@@ -90,7 +99,10 @@ const About = () => {
           </div>
         </div>
 
-        <div className="grid w-[84%] grid-cols-1 gap-2.5 pb-12 md:w-full md:grid-cols-2 md:gap-6 md:pb-32">
+        <div
+          data-reveal="stagger"
+          className="grid w-[84%] grid-cols-1 gap-2.5 pb-12 md:w-full md:grid-cols-2 md:gap-6 md:pb-32"
+        >
           {services.map((activity) => (
             <div
               key={activity.title}

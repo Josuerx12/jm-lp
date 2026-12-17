@@ -50,14 +50,14 @@ const Cases = () => {
   return (
     <section className="relative py-20 text-secondary">
       <div className="grid items-start gap-12 lg:grid-cols-[300px_minmax(0,1fr)] lg:gap-12 xl:grid-cols-[348px_minmax(0,1fr)] xl:gap-16">
-        <div className="relative z-20">
+        <div data-reveal="stagger" className="relative z-20">
           <span className="inline-flex min-w-24 justify-center rounded-full bg-secondary px-5 py-1.5 text-xs font-semibold tracking-[0.18em] text-green-system">
             CASES
           </span>
 
           <h2 className="mt-5 max-w-88 text-2xl leading-[1.08] font-bold sm:text-[38px]">
             Estratégia aplicada em{" "}
-            <span className="bg-green-system px-1 leading-tight">
+            <span className="mark-draw px-1 leading-tight">
               campanhas reais
             </span>
           </h2>
@@ -88,7 +88,7 @@ const Cases = () => {
           </Link>
         </div>
 
-        <div className="min-w-0">
+        <div data-reveal data-reveal-delay="1" className="min-w-0">
           <fieldset className="mb-5 flex gap-2">
             <legend className="sr-only">Controles do carrossel</legend>
             <button
@@ -113,20 +113,24 @@ const Cases = () => {
 
           <div ref={emblaRef} className="overflow-hidden">
             <div className="flex -ml-4 sm:-ml-5">
-              {cases.map((item) => (
+              {cases.map((item, index) => (
                 <article
                   key={item.name}
-                  className="@container min-w-0 flex-[0_0_82%] pl-4 sm:flex-[0_0_55%] sm:pl-5 md:flex-[0_0_42%] lg:flex-[0_0_50%] xl:flex-[0_0_44%]"
+                  className="group @container min-w-0 flex-[0_0_82%] pl-4 sm:flex-[0_0_55%] sm:pl-5 md:flex-[0_0_42%] lg:flex-[0_0_50%] xl:flex-[0_0_44%]"
                 >
                   {/* Medidas do Figma (card 462×790) convertidas em cqw para escalar com a largura do card */}
-                  <div className="relative isolate flex aspect-[462/790] flex-col items-center justify-end overflow-hidden rounded-[10.2cqw] bg-secondary px-[11cqw] pb-[16.7cqw] text-center text-white">
+                  <div
+                    data-reveal="image"
+                    data-reveal-delay={String(Math.min(index + 1, 4))}
+                    className="relative isolate flex aspect-[462/790] flex-col items-center justify-end overflow-hidden rounded-[10.2cqw] bg-secondary px-[11cqw] pb-[16.7cqw] text-center text-white"
+                  >
                     <Image
                       src={item.imagePath}
                       alt={`${item.name}, case de estratégia política`}
                       fill
                       quality={90}
                       sizes={getImageSizes(item.imageAspect)}
-                      className="-z-20 object-cover"
+                      className="-z-20 object-cover group-hover:scale-105"
                       style={{ objectPosition: item.imagePosition }}
                     />
                     <div

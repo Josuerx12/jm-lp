@@ -1,11 +1,10 @@
 import Image from "next/image";
-
 import { processSteps } from "@/lib/content";
 
 const Process = () => {
   return (
     <section className="text-secondary">
-      <div className="max-w-3xl mx-auto text-center">
+      <div data-reveal="stagger" className="max-w-3xl mx-auto text-center">
         <h2 className="text-2xl sm:text-3xl md:text-[40px] font-bold">
           Toda campanha segue um processo.
           <br className="hidden sm:block" />O problema é que a maioria ignora
@@ -16,11 +15,14 @@ const Process = () => {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 gap-6 my-12 mx-auto md:my-16 lg:grid-cols-3 lg:gap-5">
+      <div
+        data-reveal="stagger"
+        className="grid grid-cols-1 gap-6 my-12 mx-auto md:my-16 lg:grid-cols-3 lg:gap-5"
+      >
         {processSteps.map((item) => (
           <div
             key={item.title}
-            className="relative mx-auto flex aspect-square w-full max-w-80 justify-center items-center bg-secondary rounded-full lg:max-w-93.25"
+            className="relative mx-auto flex aspect-square w-full max-w-80 justify-center items-center bg-secondary rounded-full transition-transform duration-500 hover:scale-[1.03] lg:max-w-93.25"
           >
             <div className="flex max-w-[78%] flex-col justify-center items-center gap-3 sm:gap-4">
               <Image
@@ -42,11 +44,15 @@ const Process = () => {
         ))}
       </div>
 
-      <p className="text-lg font-semibold md:text-xl text-center">
+      <p data-reveal className="text-lg font-semibold md:text-xl text-center">
         Isso não é teoria.
       </p>
 
-      <p className="text-lg md:text-xl text-center">
+      <p
+        data-reveal
+        data-reveal-delay="1"
+        className="text-lg md:text-xl text-center"
+      >
         É a dinâmica real de campanhas que funcionam.
       </p>
     </section>

@@ -42,12 +42,30 @@ export const site = {
   ],
   contact: {
     email: "contato@jonatasmanhaes.com.br",
-    // TODO: preencher com os links reais. Enquanto vazios, o footer aponta
-    // para #contact e os perfis ficam fora do JSON-LD (sameAs).
-    whatsapp: "", // ex.: https://wa.me/5522999999999
+    /** Atendimento via WhatsApp (exibição e formato E.164). */
+    phone: "+55 21 99812-1345",
+    phoneE164: "+5521998121345",
+    whatsapp: "https://wa.me/5521998121345",
     instagram: "https://www.instagram.com/jonatasmanhaes/",
   },
 } as const;
+
+/**
+ * CTA principal do site: conversa no WhatsApp com mensagem inicial. "Entrar em
+ * contato" em vez de "Agendar consultoria" para não sugerir consulta gratuita.
+ */
+export const contactCta = {
+  label: "Entrar em contato",
+  href: `${site.contact.whatsapp}?text=${encodeURIComponent(
+    "Olá, Jônatas! Vim pelo site e gostaria de conversar sobre estratégia política.",
+  )}`,
+} as const;
+
+/** Atributos para links externos abrirem em nova aba. */
+export const externalLinkProps = (href: string) =>
+  href.startsWith("http")
+    ? ({ target: "_blank", rel: "noopener noreferrer" } as const)
+    : {};
 
 /** Perfis oficiais (sameAs) — ajudam Google e IAs a ligar o site à pessoa. */
 export const sameAs = [site.contact.instagram].filter(Boolean);

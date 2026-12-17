@@ -1,7 +1,7 @@
 import { ChevronDown } from "lucide-react";
 import Image from "next/image";
-import { preload } from "react-dom";
 import SiteHeader from "@/components/layout/site-header";
+import RevealObserver from "@/components/motion/reveal-observer";
 import About from "@/components/sections/about";
 import Articles from "@/components/sections/articles";
 import Cases from "@/components/sections/cases";
@@ -13,7 +13,8 @@ import Process from "@/components/sections/process";
 import Results from "@/components/sections/results";
 import Strategy from "@/components/sections/strategy";
 import JsonLd from "@/components/seo/json-ld";
-import { features } from "@/lib/site";
+import SectionBackground from "@/components/ui/section-background";
+import { contactCta, features } from "@/lib/site";
 
 const navLinks = [
   { href: "#sobre", label: "Sobre" },
@@ -24,39 +25,43 @@ const navLinks = [
 ];
 
 export default function Home() {
-  // Background do hero é o LCP: preload de uma versão por breakpoint (lg = 1024px)
-  preload("/images/bg/bg1-mobile.webp", {
-    as: "image",
-    type: "image/webp",
-    fetchPriority: "high",
-    media: "(max-width: 1023.98px)",
-  });
-  preload("/images/bg/bg1.webp", {
-    as: "image",
-    type: "image/webp",
-    fetchPriority: "high",
-    media: "(min-width: 1024px)",
-  });
-
   return (
     <>
       <JsonLd />
-      <SiteHeader
-        links={navLinks}
-        cta={{ href: "#contact", label: "Agendar consultoria" }}
-        revealAfterHero
-      />
+      <SiteHeader links={navLinks} cta={contactCta} revealAfterHero />
       <main>
-        <div className="min-h-screen bg-[url('/images/bg/bg1-mobile.webp')] lg:bg-[url('/images/bg/bg1.webp')] bg-cover bg-no-repeat bg-center">
+        <div className="relative isolate min-h-screen">
+          {/* Fundo do hero é o LCP: preload responsivo + leve movimento */}
+          <SectionBackground
+            priority
+            desktop={{ src: "/images/bg/bg1.webp", width: 3822, height: 1914 }}
+            mobile={{
+              src: "/images/bg/bg1-mobile.webp",
+              width: 1600,
+              height: 2526,
+            }}
+            className="motion-kenburns h-full w-full object-cover object-center"
+          >
+            <div className="motion-glow pointer-events-none absolute top-[2%] left-1/2 aspect-square w-[110vw] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgb(215_255_56/0.16)_0%,transparent_62%)] mix-blend-screen lg:top-[-18%] lg:left-[71%] lg:w-[52vw]" />
+          </SectionBackground>
           <Hero />
         </div>
-        <div className="pt-8 pb-20 md:min-h-screen md:py-32 bg-linear-to-b from-[#060606] to-[#0B0B0B]">
+        <div className="pt-8 pb-20 md:pt-12 md:pb-28 bg-linear-to-b from-[#060606] to-[#0B0B0B]">
           <Strategy />
         </div>
         <div
           id="sobre"
-          className="min-h-[434.8vw] bg-black bg-[url('/images/bg/bg-2-3-mobile.webp')] bg-[length:100%_auto] bg-top bg-no-repeat lg:min-h-screen lg:bg-[url('/images/bg/bg2.webp')] lg:bg-cover lg:bg-center"
+          className="relative isolate min-h-[434.8vw] bg-black lg:min-h-screen"
         >
+          <SectionBackground
+            desktop={{ src: "/images/bg/bg2.webp", width: 3828, height: 3402 }}
+            mobile={{
+              src: "/images/bg/bg-2-3-mobile.webp",
+              width: 942,
+              height: 4096,
+            }}
+            className="motion-kenburns-soft absolute inset-x-0 top-0 h-auto w-full lg:inset-0 lg:h-full lg:object-cover lg:object-center"
+          />
           <About />
         </div>
         <div
@@ -90,7 +95,7 @@ export default function Home() {
             aria-hidden="true"
             width={394}
             height={703}
-            className="pointer-events-none absolute -bottom-20 -left-24 z-10 hidden h-auto w-72 rotate-20 lg:block"
+            className="motion-float-slow pointer-events-none absolute -bottom-20 -left-24 z-10 hidden h-auto w-72 rotate-20 lg:block"
           />
         </div>
         <div
@@ -99,10 +104,19 @@ export default function Home() {
         >
           <Ebooks />
         </div>
-        <div
-          id="diagnosis"
-          className="bg-[#071008] bg-[url('/images/bg/bg-3-mobile.webp')] bg-[length:100%_auto] bg-top bg-no-repeat lg:bg-[url('/images/bg/bg3.webp')] lg:bg-cover lg:bg-center"
-        >
+        <div id="diagnosis" className="relative isolate bg-[#071008]">
+          <SectionBackground
+            desktop={{ src: "/images/bg/bg3.webp", width: 3828, height: 3092 }}
+            mobile={{
+              src: "/images/bg/bg-3-mobile.webp",
+              width: 1600,
+              height: 2642,
+            }}
+            className="motion-kenburns-soft absolute inset-x-0 top-0 h-auto w-full lg:inset-0 lg:h-full lg:object-cover lg:object-[left_top]"
+          >
+            {/* Emenda suave com o fundo escuro da seção de e-books */}
+            <div className="absolute inset-x-0 top-0 h-40 bg-linear-to-b from-[#060606] to-transparent" />
+          </SectionBackground>
           <Diagnosis />
         </div>
         {features.articles ? (
@@ -119,6 +133,7 @@ export default function Home() {
         )}
       </main>
       <Footer />
+      <RevealObserver />
     </>
   );
 }

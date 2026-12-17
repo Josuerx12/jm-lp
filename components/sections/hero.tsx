@@ -1,10 +1,13 @@
 import Image from "next/image";
+import { contactCta, externalLinkProps } from "@/lib/site";
 import { ButtonLink } from "../ui/button";
 
 const Hero = () => {
   return (
-    <section className="flex min-h-screen items-center">
-      <div className="max-w-xl pt-72 md:py-32">
+    // No desktop o conteúdo fica ancorado embaixo com respiro fixo: em telas
+    // altas a centralização vertical abria um vão grande até a próxima seção.
+    <section className="flex min-h-screen items-center lg:items-end">
+      <div className="hero-in max-w-xl pt-72 md:py-32 lg:pt-32 lg:pb-20">
         <Image
           src="/images/logo.png"
           alt="Jônatas Manhães"
@@ -25,8 +28,12 @@ const Hero = () => {
           precisam estruturar comunicação, narrativa e mobilização eleitoral com
           método, clareza e direção.
         </p>
-        <ButtonLink href="#contact" className="mt-8 w-full sm:mt-10 sm:w-10/12">
-          Agendar consultoria estratégica
+        <ButtonLink
+          href={contactCta.href}
+          {...externalLinkProps(contactCta.href)}
+          className="mt-8 w-full sm:mt-10 sm:w-10/12"
+        >
+          {contactCta.label}
         </ButtonLink>
       </div>
     </section>

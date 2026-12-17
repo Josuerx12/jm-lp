@@ -51,7 +51,7 @@ ${list(ebooks.map((ebook) => `**${ebook.title}:** ${ebook.description} Ideal par
 
 - Site: ${absoluteUrl("/")}
 - E-mail: ${site.contact.email}
-- Agendar consultoria estratégica: ${absoluteUrl("/#contact")}
+- WhatsApp: ${site.contact.phone} (${site.contact.whatsapp})
 ${sameAs.map((url) => `- Perfil: ${url}`).join("\n")}
 
 ## Páginas

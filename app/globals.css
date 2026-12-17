@@ -123,3 +123,281 @@ hr {
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
+
+/*
+ * Movimento da página. Só transform/opacity/filter/clip-path (sem layout
+ * shift). Quem pede menos movimento no sistema vê a página estática.
+ */
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Fundos vivos (hero e seções com foto) */
+@keyframes kenburns {
+  from {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.08) translate3d(-1.5%, -1%, 0);
+  }
+}
+
+@keyframes kenburns-soft {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.05) translate3d(1%, 0, 0);
+  }
+}
+
+@keyframes glow {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.06);
+  }
+}
+
+/* Peças de xadrez e capas flutuando */
+@keyframes float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -16px, 0) rotate(-2.5deg);
+  }
+}
+
+/* Brilho que atravessa os textos em destaque */
+@keyframes shine {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+/* Halo dos ícones verdes */
+@keyframes glow-pulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 2px var(--green),
+      0 0 8px var(--green),
+      0 0 20px var(--green);
+  }
+  50% {
+    box-shadow:
+      0 0 4px var(--green),
+      0 0 18px var(--green),
+      0 0 42px var(--green);
+  }
+}
+
+/* Entrada da hero no carregamento (CSS puro, não depende de JS) */
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+/*
+ * Reveal ao entrar na tela: components/motion/reveal-observer.tsx adiciona
+ * .is-visible. Variantes via data-reveal; atraso via data-reveal-delay="1..4".
+ * Sem JS, a <noscript> do layout mostra tudo.
+ */
+[data-reveal] {
+  --reveal-delay: 0ms;
+  opacity: 0;
+  filter: blur(8px);
+  transform: translate3d(0, 44px, 0);
+  transition:
+    opacity 0.9s var(--ease-out),
+    transform 1.1s var(--ease-out),
+    filter 0.9s var(--ease-out),
+    clip-path 1.3s var(--ease-out);
+  transition-delay: var(--reveal-delay);
+}
+
+[data-reveal="left"] {
+  transform: translate3d(-64px, 0, 0);
+}
+
+[data-reveal="right"] {
+  transform: translate3d(64px, 0, 0);
+}
+
+[data-reveal="zoom"] {
+  transform: scale(0.88);
+}
+
+/* Imagem "abrindo" de baixo para cima com a foto desacelerando o zoom */
+[data-reveal="image"] {
+  filter: none;
+  transform: none;
+  clip-path: inset(0 0 100% 0);
+}
+
+[data-reveal="image"] img {
+  transform: scale(1.25);
+  transition:
+    transform 1.8s var(--ease-out),
+    scale 0.7s var(--ease-out);
+}
+
+/* Container: os filhos diretos entram em sequência */
+[data-reveal="stagger"] {
+  opacity: 1;
+  filter: none;
+  transform: none;
+}
+
+[data-reveal="stagger"] > * {
+  opacity: 0;
+  filter: blur(6px);
+  transform: translate3d(0, 36px, 0);
+  transition:
+    opacity 0.8s var(--ease-out),
+    transform 1s var(--ease-out),
+    filter 0.8s var(--ease-out);
+}
+
+[data-reveal="stagger"] > :nth-child(2) {
+  transition-delay: 0.1s;
+}
+[data-reveal="stagger"] > :nth-child(3) {
+  transition-delay: 0.2s;
+}
+[data-reveal="stagger"] > :nth-child(4) {
+  transition-delay: 0.3s;
+}
+[data-reveal="stagger"] > :nth-child(5) {
+  transition-delay: 0.4s;
+}
+[data-reveal="stagger"] > :nth-child(n + 6) {
+  transition-delay: 0.5s;
+}
+
+[data-reveal-delay="1"] {
+  --reveal-delay: 0.12s;
+}
+[data-reveal-delay="2"] {
+  --reveal-delay: 0.24s;
+}
+[data-reveal-delay="3"] {
+  --reveal-delay: 0.36s;
+}
+[data-reveal-delay="4"] {
+  --reveal-delay: 0.48s;
+}
+
+[data-reveal].is-visible,
+[data-reveal="stagger"].is-visible > * {
+  opacity: 1;
+  filter: none;
+  transform: none;
+  clip-path: inset(0);
+}
+
+[data-reveal="image"].is-visible img {
+  transform: none;
+}
+
+/* Marca-texto verde que se "pinta" quando o bloco aparece */
+.mark-draw {
+  background:
+    linear-gradient(var(--green), var(--green)) no-repeat left center / 0% 100%;
+  transition: background-size 1.1s var(--ease-out) 0.45s;
+}
+
+.is-visible .mark-draw {
+  background-size: 100% 100%;
+}
+
+/* Texto verde com um reflexo passando de tempos em tempos */
+.text-shine {
+  color: var(--green);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .motion-kenburns {
+    animation: kenburns 30s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+
+  .motion-kenburns-soft {
+    animation: kenburns-soft 40s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+
+  .motion-glow {
+    animation: glow 8s ease-in-out infinite;
+    will-change: transform, opacity;
+  }
+
+  .motion-float {
+    animation: float 7s ease-in-out infinite;
+  }
+
+  .motion-float-slow {
+    animation: float 10s ease-in-out infinite;
+  }
+
+  .motion-glow-pulse {
+    animation: glow-pulse 3.2s ease-in-out infinite;
+  }
+
+  .text-shine {
+    background:
+      linear-gradient(
+        100deg,
+        var(--green) 0%,
+        var(--green) 40%,
+        #f6ffd1 50%,
+        var(--green) 60%,
+        var(--green) 100%
+      )
+      0 0 / 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shine 5s linear infinite;
+  }
+
+  .hero-in > * {
+    animation: hero-in 0.9s var(--ease-out) both;
+  }
+  .hero-in > :nth-child(2) {
+    animation-delay: 0.1s;
+  }
+  .hero-in > :nth-child(3) {
+    animation-delay: 0.22s;
+  }
+  .hero-in > :nth-child(4) {
+    animation-delay: 0.34s;
+  }
+}
+
+/* O observer já marca tudo como visível; aqui só tiramos a transição. */
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal],
+  [data-reveal="image"] img,
+  [data-reveal="stagger"] > *,
+  .mark-draw {
+    transition: none;
+  }
+}

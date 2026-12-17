@@ -7,7 +7,7 @@ import SiteHeader from "@/components/layout/site-header";
 import Footer from "@/components/sections/footer";
 import StructuredData from "@/components/seo/structured-data";
 import { casePath, caseStudies } from "@/lib/cases";
-import { absoluteUrl, site } from "@/lib/site";
+import { absoluteUrl, contactCta, site } from "@/lib/site";
 
 const description =
   "Cases de estratégia política, comunicação eleitoral e posicionamento conduzidos por Jônatas Manhães, em ordem cronológica: diagnóstico, narrativa, execução e resultado de cada campanha.";
@@ -83,7 +83,7 @@ export default function CasesPage() {
             label: `Eleições ${year}`,
           })),
         ]}
-        cta={{ href: "#contact", label: "Fale comigo" }}
+        cta={contactCta}
       />
       <main id="conteudo" className="tone-dark">
         <div className="bg-[radial-gradient(circle_at_80%_10%,rgb(215_255_56/0.09)_0%,transparent_45%),radial-gradient(circle_at_50%_30%,#111_0%,#080808_55%,#060606_100%)] pt-28 pb-12 md:pt-36 md:pb-16">

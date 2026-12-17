@@ -5,6 +5,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 
+import { externalLinkProps } from "@/lib/site";
+
 export type HeaderLink = { href: string; label: string };
 
 type Props = {
@@ -125,6 +127,7 @@ const SiteHeader = ({ links, cta, revealAfterHero, progress }: Props) => {
           <div className="flex items-center gap-3">
             <a
               href={cta.href}
+              {...externalLinkProps(cta.href)}
               className="hidden items-center gap-1.5 rounded-tr-xl rounded-bl-xl bg-green-system px-4 py-2.5 text-sm font-semibold text-secondary transition hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-system sm:inline-flex"
             >
               {cta.label}
@@ -165,6 +168,7 @@ const SiteHeader = ({ links, cta, revealAfterHero, progress }: Props) => {
             </ul>
             <a
               href={cta.href}
+              {...externalLinkProps(cta.href)}
               onClick={close}
               className="mt-5 flex items-center justify-center gap-2 rounded-tr-2xl rounded-bl-2xl bg-green-system px-5 py-3.5 font-semibold text-secondary"
             >

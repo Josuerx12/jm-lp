@@ -13,11 +13,11 @@ const strategies = [
 
 const Strategy = () => {
   return (
-    <section className="md:min-h-screen relative flex flex-col items-center justify-center text-center">
-      <div className="flex flex-col gap-4 items-center">
+    <section className="relative flex flex-col items-center text-center">
+      <div data-reveal="stagger" className="flex flex-col gap-4 items-center">
         <h2 className="text-2xl max-w-3xl sm:text-3xl md:text-4xl font-bold text-white text-center">
           Política não se vence com intenção. <br className="hidden sm:block" />
-          <span className="text-(--color-green)">Se vence com estrutura.</span>
+          <span className="text-shine">Se vence com estrutura.</span>
         </h2>
         <p className="max-w-2xl text-lg sm:text-xl md:text-2xl text-white">
           A maioria dos projetos políticos não fracassa por falta de vontade.
@@ -28,7 +28,10 @@ const Strategy = () => {
         </p>
       </div>
 
-      <div className="grid w-full grid-cols-1 gap-4 mt-10 sm:w-auto sm:grid-cols-2 sm:gap-6">
+      <div
+        data-reveal="stagger"
+        className="grid w-full grid-cols-1 gap-4 mt-10 sm:w-auto sm:grid-cols-2 sm:gap-6"
+      >
         {strategies.map((strategy, index) => {
           const isLastOddItem =
             index === strategies.length - 1 && strategies.length % 2 !== 0;
@@ -49,11 +52,17 @@ const Strategy = () => {
         })}
       </div>
 
-      <div className="rounded-full text-zinc-950 bg-red-500 w-10 h-10 flex items-center justify-center my-10">
+      <div
+        data-reveal="zoom"
+        className="rounded-full text-zinc-950 bg-red-500 w-10 h-10 flex items-center justify-center my-10"
+      >
         <X />
       </div>
 
-      <div className="flex w-full flex-col gap-4 sm:w-auto sm:flex-row sm:justify-around sm:gap-20 sm:items-center">
+      <div
+        data-reveal="stagger"
+        className="flex w-full flex-col gap-4 sm:w-auto sm:flex-row sm:justify-around sm:gap-20 sm:items-center"
+      >
         <p className="text-lg font-semibold md:text-xl text-center sm:text-start">
           E no final, voto não vem.
         </p>
@@ -69,7 +78,7 @@ const Strategy = () => {
           aria-hidden="true"
           width={394}
           height={703}
-          className="z-40 pointer-events-none blur-[4px]"
+          className="motion-float-slow z-40 pointer-events-none blur-[4px]"
         />
       </div>
     </section>

@@ -90,6 +90,12 @@ export default function RootLayout({
       lang={site.language}
       className={`${bakbaOne.variable} ${baiJamjuree.variable} h-full antialiased`}
     >
+      <head>
+        {/* Sem JS o observer não roda: mostra o conteúdo sem animação */}
+        <noscript>
+          <style>{`[data-reveal],[data-reveal] > *{opacity:1!important;filter:none!important;transform:none!important;clip-path:none!important}[data-reveal] img{transform:none!important}.mark-draw{background-size:100% 100%!important}`}</style>
+        </noscript>
+      </head>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );

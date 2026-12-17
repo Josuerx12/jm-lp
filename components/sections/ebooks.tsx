@@ -16,6 +16,9 @@ const Ebooks = () => {
   const [canScrollPrev, setCanScrollPrev] = useState(false);
   const [canScrollNext, setCanScrollNext] = useState(false);
 
+  // Com poucos e-books não há rolagem: centraliza e esconde as setas.
+  const canScroll = canScrollPrev || canScrollNext;
+
   const updateButtons = useCallback(() => {
     if (!emblaApi) return;
     setCanScrollPrev(emblaApi.canScrollPrev());
@@ -35,13 +38,13 @@ const Ebooks = () => {
   }, [emblaApi, updateButtons]);
 
   return (
-    <section className="py-20 text-white md:py-28">
-      <div className="mx-auto max-w-2xl text-center">
+    <section className="py-20 text-white md:pt-28 md:pb-16">
+      <div data-reveal="stagger" className="mx-auto max-w-2xl text-center">
         <h2 className="text-2xl leading-tight font-bold sm:text-3xl md:text-[40px]">
           Antes de contratar uma campanha,
           <br className="hidden sm:block" /> montar uma equipe ou começar a
           <br className="hidden sm:block" /> publicar,{" "}
-          <span className="text-green-system">entenda o caminho.</span>
+          <span className="text-shine">entenda o caminho.</span>
         </h2>
 
         <p className="mx-auto mt-5 max-w-xl text-lg leading-snug text-white/90 md:text-lg">
@@ -55,16 +58,20 @@ const Ebooks = () => {
         </p>
       </div>
 
-      <div className="mt-14 md:mt-20">
+      <div data-reveal="zoom" data-reveal-delay="1" className="mt-14 md:mt-20">
         <div ref={emblaRef} className="overflow-hidden">
-          <div className="flex -ml-4 sm:-ml-6">
+          <div
+            className={`flex -ml-4 sm:-ml-6 ${canScroll ? "" : "justify-center"}`}
+          >
             {ebooks.map((ebook) => (
               <EbookCard ebook={ebook} key={ebook.slug} />
             ))}
           </div>
         </div>
 
-        <fieldset className="mt-8 flex justify-center gap-2">
+        <fieldset
+          className={`mt-8 flex justify-center gap-2 ${canScroll ? "" : "hidden"}`}
+        >
           <legend className="sr-only">Controles do carrossel de e-books</legend>
           <button
             type="button"

@@ -77,21 +77,31 @@ export const cases: Case[] = [...caseList].sort((a, b) => b.year - a.year);
 export type Ebook = {
   slug: string;
   title: string;
+  /** Sinopse curta (2–3 linhas) sempre visível no card. */
+  teaser: string;
+  /** Detalhes exibidos ao clicar em "Ver mais". */
   description: string;
   idealFor: string;
   imagePath: `/images/e-books/${string}`;
-  purchaseUrl: string;
+  /** Gratuito (download na página do livro) ou pago (compra). */
+  access: "free" | "paid";
+  /** Página do livro ou de compra. URLs externas abrem em nova aba. */
+  url: string;
 };
 
 export const ebooks: Ebook[] = [
   {
     slug: "o-jogo-comeca-antes",
     title: "Pré-campanha: O jogo começa antes",
+    teaser:
+      "Os 45 dias de campanha não salvam uma candidatura. O que você faz antes, sim. Um guia direto para quem vai disputar vereador ou prefeito.",
     description:
-      "Como começar a construção política antes do período eleitoral, organizar presença pública, criar reputação e preparar o terreno para uma candidatura competitiva.",
-    idealFor: "pré-candidatos, assessores e lideranças em fase de preparação.",
-    imagePath: "/images/e-books/o-jogo-comeca-antes.png",
-    purchaseUrl: "#contact",
+      "O que fazer nos meses antes da campanha, dentro do que a lei permite: em qual público concentrar energia, como construir um discurso que o eleitor repete e um roteiro mês a mês até agosto de 2028.",
+    idealFor:
+      "pré-candidatos a vereador ou prefeito em 2028, ex-candidatos que tiveram menos votos que o esperado e quem trabalha em campanha ou mandato.",
+    imagePath: "/images/e-books/o-jogo-comeca-antes.webp",
+    access: "free",
+    url: "https://precampanhaojogocomecaantes.jonatasmanhaes.com.br/",
   },
 ];
 

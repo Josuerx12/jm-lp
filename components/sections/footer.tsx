@@ -1,13 +1,13 @@
 import { Mail } from "lucide-react";
 import Image from "next/image";
 
-import { site } from "@/lib/site";
+import { contactCta, externalLinkProps, site } from "@/lib/site";
 
 const contacts = [
   {
     icon: null,
     label: "WhatsApp",
-    href: site.contact.whatsapp || "#contact",
+    href: contactCta.href,
     externalIconPath: "/images/icons/whatsapp.svg",
   },
   {
@@ -49,9 +49,7 @@ const Footer = () => {
                 key={label}
                 href={href}
                 aria-label={label}
-                {...(href.startsWith("http")
-                  ? { target: "_blank", rel: "noopener noreferrer" }
-                  : {})}
+                {...externalLinkProps(href)}
                 className="flex size-9 items-center justify-center rounded-sm bg-green-system text-secondary transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-green-system"
               >
                 {externalIconPath ? (
@@ -72,6 +70,13 @@ const Footer = () => {
             Entre em contato para
             <br /> projetos, consultorias ou
             <br /> parcerias institucionais.
+            <a
+              href={contactCta.href}
+              {...externalLinkProps(contactCta.href)}
+              className="mt-3 block text-base font-medium text-green-system underline-offset-4 hover:underline"
+            >
+              WhatsApp: {site.contact.phone}
+            </a>
           </p>
         </div>
       </section>
