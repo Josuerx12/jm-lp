@@ -124,6 +124,28 @@ hr {
   box-decoration-break: clone;
 }
 
+/* Foto do "Sobre": bordas esfumadas para fundir o brilho da foto ao fundo */
+.portrait-fade {
+  --fade-x: linear-gradient(
+    to right,
+    transparent,
+    #000 10%,
+    #000 90%,
+    transparent
+  );
+  --fade-y: linear-gradient(
+    to bottom,
+    transparent,
+    #000 12%,
+    #000 88%,
+    transparent
+  );
+  -webkit-mask-image: var(--fade-x), var(--fade-y);
+  -webkit-mask-composite: source-in;
+  mask-image: var(--fade-x), var(--fade-y);
+  mask-composite: intersect;
+}
+
 /*
  * Movimento da página. Só transform/opacity/filter/clip-path (sem layout
  * shift). Quem pede menos movimento no sistema vê a página estática.

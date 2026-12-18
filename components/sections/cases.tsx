@@ -88,7 +88,16 @@ const Cases = () => {
           </Link>
         </div>
 
-        <div data-reveal data-reveal-delay="1" className="min-w-0">
+        {/*
+         * O carrossel "vaza" até a borda direita da tela: a margem negativa
+         * anula o respiro lateral da <section> (--gutter) e o espaçador no fim
+         * devolve esse respiro quando o último card chega.
+         */}
+        <div
+          data-reveal
+          data-reveal-delay="1"
+          className="min-w-0 -mr-(--gutter) [--gutter:1rem] sm:[--gutter:1.5rem] lg:[--gutter:max(1.5rem,calc((100vw-1200px)/2))]"
+        >
           <fieldset className="mb-5 flex gap-2">
             <legend className="sr-only">Controles do carrossel</legend>
             <button
@@ -116,7 +125,7 @@ const Cases = () => {
               {cases.map((item, index) => (
                 <article
                   key={item.name}
-                  className="group @container min-w-0 flex-[0_0_82%] pl-4 sm:flex-[0_0_55%] sm:pl-5 md:flex-[0_0_42%] lg:flex-[0_0_50%] xl:flex-[0_0_44%]"
+                  className="group @container min-w-0 flex-[0_0_82%] pl-4 sm:flex-[0_0_55%] sm:pl-5 md:flex-[0_0_42%] lg:flex-[0_0_360px] xl:flex-[0_0_380px]"
                 >
                   {/* Medidas do Figma (card 462×790) convertidas em cqw para escalar com a largura do card */}
                   <div
@@ -124,6 +133,9 @@ const Cases = () => {
                     data-reveal-delay={String(Math.min(index + 1, 4))}
                     className="relative isolate flex aspect-[462/790] flex-col items-center justify-end overflow-hidden rounded-[10.2cqw] bg-secondary px-[11cqw] pb-[16.7cqw] text-center text-white"
                   >
+                    <span className="absolute top-[7cqw] left-[7cqw] z-10 rounded-full bg-green-system px-[4.2cqw] py-[1.9cqw] text-[max(11px,3.1cqw)] leading-none font-bold tracking-[0.12em] text-secondary uppercase shadow-[0_0_14px_rgb(215_255_56/0.45)]">
+                      Eleições {item.year}
+                    </span>
                     <Image
                       src={item.imagePath}
                       alt={`${item.name}, case de estratégia política`}
@@ -154,6 +166,7 @@ const Cases = () => {
                   </div>
                 </article>
               ))}
+              <div aria-hidden="true" className="shrink-0 basis-(--gutter)" />
             </div>
           </div>
         </div>

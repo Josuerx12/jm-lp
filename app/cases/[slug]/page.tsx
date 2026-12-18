@@ -143,11 +143,7 @@ export default async function CasePage({ params }: PageProps<"/cases/[slug]">) {
   return (
     <>
       <StructuredData data={caseGraph(study)} />
-      <SiteHeader
-        links={study.nav}
-        cta={contactCta}
-        progress
-      />
+      <SiteHeader links={study.nav} cta={contactCta} progress />
       <main id="conteudo">
         <article>
           <CaseHero study={study} />

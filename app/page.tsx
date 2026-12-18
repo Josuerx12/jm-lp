@@ -49,19 +49,7 @@ export default function Home() {
         <div className="pt-8 pb-20 md:pt-12 md:pb-28 bg-linear-to-b from-[#060606] to-[#0B0B0B]">
           <Strategy />
         </div>
-        <div
-          id="sobre"
-          className="relative isolate min-h-[434.8vw] bg-black lg:min-h-screen"
-        >
-          <SectionBackground
-            desktop={{ src: "/images/bg/bg2.webp", width: 3828, height: 3402 }}
-            mobile={{
-              src: "/images/bg/bg-2-3-mobile.webp",
-              width: 942,
-              height: 4096,
-            }}
-            className="motion-kenburns-soft absolute inset-x-0 top-0 h-auto w-full lg:inset-0 lg:h-full lg:object-cover lg:object-center"
-          />
+        <div id="sobre" className="overflow-x-clip bg-[#0a0a0a]">
           <About />
         </div>
         <div
