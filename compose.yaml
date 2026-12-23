@@ -1,0 +1,19 @@
+# MySQL apenas para desenvolvimento local (npm run db:up).
+services:
+  mysql:
+    image: mysql:8.4
+    ports:
+      - "127.0.0.1:3308:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: jm_local
+      MYSQL_DATABASE: jm_painel
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-pjm_local"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  mysql-data:

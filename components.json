@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "style": "new-york",
+  "rsc": true,
+  "tsx": true,
+  "tailwind": {
+    "config": "",
+    "css": "app/(painel)/painel.css",
+    "baseColor": "neutral",
+    "cssVariables": true,
+    "prefix": ""
+  },
+  "iconLibrary": "lucide",
+  "aliases": {
+    "components": "@/components/painel",
+    "utils": "@/lib/utils",
+    "ui": "@/components/painel/ui",
+    "lib": "@/lib",
+    "hooks": "@/lib/hooks"
+  }
+}

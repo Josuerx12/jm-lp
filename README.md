@@ -1,36 +1,92 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Site e painel Jônatas Manhães
 
-## Getting Started
+- **Site:** páginas públicas em `app/(site)`.
+- **Painel:** `/painel`, com login em `/login`. Reúne teleprompter, leads, campanhas, chaves de API e usuários. Fica em `app/(painel)`.
+- **API de leads:** `POST /api/v1/leads`, usada pelas outras campanhas.
 
-First, run the development server:
+Next.js 16, Prisma 7 com MySQL, next-auth 4, shadcn, zod e react-hook-form.
+
+## Rodar localmente
+
+Requer Node 24 e Docker.
 
 ```bash
+npm install
+cp .env.example .env       # preencha NEXTAUTH_SECRET
+npm run db:up              # MySQL local na porta 3308
+npm run db:migrate
+npm run user:test          # usuário de teste; mostra e-mail e senha
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Comandos de banco e usuários
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Comando | O que faz |
+|---|---|
+| `npm run db:migrate` | aplica as migrations no banco local e cria novas se o schema mudou |
+| `npm run db:deploy` | só aplica as migrations existentes; use em produção |
+| `npm run user:create` | cria um usuário do painel, perguntando nome, e-mail, acesso e senha |
+| `npm run user:test` | cria ou restaura o usuário de teste; recusado fora do banco local |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Verificações: `npm run lint`, `npm run typecheck`, `npm test` e `npm run build`.
 
-## Learn More
+## Publicar (Vercel + MySQL externo)
 
-To learn more about Next.js, take a look at the following resources:
+1. Configure `DATABASE_URL`, `NEXTAUTH_SECRET` e `NEXTAUTH_URL` (`https://www.jonatasmanhaes.com.br`, com `www`). Use outro banco nos previews.
+2. Aplique as migrations antes de publicar: `DATABASE_URL="..." npm run db:deploy`.
+3. Crie o administrador: `DATABASE_URL="..." npm run user:create`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+A conexão com hosts externos sempre usa TLS com certificado verificado. Se o provedor tiver autoridade certificadora própria, coloque o PEM em `DATABASE_SSL_CA`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Se o servidor não tiver TLS, `DATABASE_SSL="off"` permite conectar sem criptografia. A senha do banco e os dados dos leads passam expostos pela rede: ative o TLS no servidor e remova a opção assim que possível.
 
-## Deploy on Vercel
+**Não atualize o `prisma` para a versão 8:** ela não tem suporte a MySQL. As três dependências do Prisma ficam fixas na mesma versão 7.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Acessos
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| | Administrador | Editor |
+|---|---|---|
+| Teleprompter | sim | sim |
+| Ver leads | sim | sim |
+| Alterar, excluir e exportar leads | sim | não |
+| Campanhas, chaves e usuários | sim | não |
+
+Não há recuperação de senha por e-mail: um administrador redefine a senha na tela Usuários. Se o único administrador perder a senha, crie outro com `npm run user:create`.
+
+Toda página, action ou rota nova do painel deve chamar `requireUser()` ou `requireAdmin()` de `lib/auth/dal.ts`. O `proxy.ts` só redireciona; não protege.
+
+## Campanhas, formulários e API de leads
+
+Uma campanha tem um ou mais formulários. Cada formulário define seus campos (nome na API, tipo, obrigatório, limites e opções) e tem as próprias chaves. A API valida cada envio por essas regras.
+
+A página do formulário no painel traz a lista de campos e um exemplo de código prontos. Para o formulário do eBook, por exemplo:
+
+```bash
+curl -X POST "https://www.jonatasmanhaes.com.br/api/v1/leads" \
+  -H "Authorization: Bearer $JM_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"nome":"Maria Silva","email":"maria@exemplo.com","whatsapp":"+55 21 99999-0000","cargo":"vereador","consentimento":true}'
+```
+
+- Todo formulário precisa de um campo de e-mail ou telefone, e todo lead precisa de um dos dois preenchido.
+- `page_url`, `utm_source`, `utm_medium`, `utm_campaign`, `utm_content` e `utm_term` são aceitos sempre. Qualquer outro nome fora do formulário é recusado.
+- Mudar um formulário vale na hora: atualize a página da campanha junto. Os leads antigos guardam o rótulo e a resposta da época.
+- Chame sempre o endereço com `www`: no redirecionamento o `fetch` descarta a chave.
+- A API só valida. Quem desenha o formulário é a página da campanha.
+
+Tipos e regras ficam em `lib/forms/fields.ts`; a validação do envio, em `lib/forms/submission.ts`.
+
+| Status | Significado |
+|---|---|
+| 201 | lead criado, devolve `id` |
+| 400 | JSON ou dados inválidos (`error.fields` detalha) |
+| 401 | chave ausente, inválida ou revogada |
+| 403 | campanha arquivada ou site não autorizado |
+| 413 | corpo acima de 32 KB |
+| 429 | limite excedido: 120 por minuto por chave e, no navegador, 10 por minuto por IP |
+
+Prefira enviar pelo servidor da campanha. No navegador a chave fica visível para qualquer visitante, e o endereço do site precisa estar em "Sites autorizados".
+
+## Teleprompter
+
+O acompanhamento por voz usa o reconhecimento de fala do navegador (Chrome, Edge e Safari), que pode enviar o áudio ao fornecedor. Sem suporte, use as setas ↑ ↓ ou clique em uma palavra. O microfone exige HTTPS, exceto em `localhost`.

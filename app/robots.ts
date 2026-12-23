@@ -23,6 +23,8 @@ const aiCrawlers = [
   "meta-externalagent",
 ];
 
+const privatePaths = ["/painel", "/login", "/api/"];
+
 export default function robots(): MetadataRoute.Robots {
   if (!isIndexable) {
     return { rules: { userAgent: "*", disallow: "/" } };
@@ -30,8 +32,8 @@ export default function robots(): MetadataRoute.Robots {
 
   return {
     rules: [
-      { userAgent: "*", allow: "/" },
-      { userAgent: aiCrawlers, allow: "/" },
+      { userAgent: "*", allow: "/", disallow: privatePaths },
+      { userAgent: aiCrawlers, allow: "/", disallow: privatePaths },
     ],
     sitemap: absoluteUrl("/sitemap.xml"),
     host: site.url,

@@ -4,7 +4,7 @@ import { useEffect } from "react";
 
 /**
  * Marca com .is-visible os elementos [data-reveal] quando entram na tela
- * (uma vez só). Os efeitos ficam em app/globals.css. O texto continua no HTML
+ * (uma vez só). Os efeitos ficam em app/(site)/globals.css. O texto continua no HTML
  * desde o servidor, então não afeta o SEO.
  */
 const RevealObserver = () => {

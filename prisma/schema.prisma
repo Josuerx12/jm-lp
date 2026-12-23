@@ -1,0 +1,138 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+enum Role {
+  ADMIN
+  EDITOR
+}
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  QUALIFIED
+  DISCARDED
+}
+
+model User {
+  id             String   @id @default(cuid())
+  name           String   @db.VarChar(120)
+  email          String   @unique
+  passwordHash   String   @db.VarChar(255)
+  role           Role     @default(EDITOR)
+  active         Boolean  @default(true)
+  /// Incrementado para derrubar todas as sessões abertas do usuário.
+  sessionVersion Int      @default(0)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model Campaign {
+  id             String    @id @default(cuid())
+  name           String    @db.VarChar(120)
+  slug           String    @unique
+  /// Origens (https://dominio) que podem usar a chave a partir do navegador.
+  allowedOrigins Json
+  archivedAt     DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+  forms          Form[]
+  leads          Lead[]
+}
+
+model Form {
+  id         String   @id @default(cuid())
+  campaignId String
+  name       String   @db.VarChar(120)
+  /// Campos e validações; formato em lib/forms/fields.ts.
+  fields     Json
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  campaign   Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  apiKeys    ApiKey[]
+  leads      Lead[]
+
+  @@index([campaignId, createdAt])
+}
+
+model ApiKey {
+  id         String    @id @default(cuid())
+  formId     String
+  name       String    @db.VarChar(120)
+  /// Início da chave, só para identificá-la na tela.
+  prefix     String    @db.VarChar(20)
+  /// SHA-256 da chave; o valor original nunca é guardado.
+  keyHash    String    @unique @db.Char(64)
+  lastUsedAt DateTime?
+  revokedAt  DateTime?
+  createdAt  DateTime  @default(now())
+  form       Form      @relation(fields: [formId], references: [id], onDelete: Cascade)
+
+  @@index([formId])
+}
+
+model Lead {
+  id          String     @id @default(cuid())
+  campaignId  String
+  formId      String
+  name        String?    @db.VarChar(160)
+  email       String?    @db.VarChar(191)
+  phone       String?    @db.VarChar(40)
+  city        String?    @db.VarChar(120)
+  message     String?    @db.Text
+  pageUrl     String?    @db.VarChar(1000)
+  utmSource   String?    @db.VarChar(191)
+  utmMedium   String?    @db.VarChar(191)
+  utmCampaign String?    @db.VarChar(191)
+  utmContent  String?    @db.VarChar(191)
+  utmTerm     String?    @db.VarChar(191)
+  /// Respostas dos campos próprios do formulário, com o rótulo da época.
+  answers     Json
+  consentAt   DateTime?
+  status      LeadStatus @default(NEW)
+  notes       String?    @db.Text
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+  campaign    Campaign   @relation(fields: [campaignId], references: [id], onDelete: Restrict)
+  form        Form       @relation(fields: [formId], references: [id], onDelete: Restrict)
+
+  @@index([createdAt])
+  @@index([campaignId, createdAt])
+  @@index([formId, createdAt])
+  @@index([status, createdAt])
+}
+
+model ScriptFolder {
+  id        String   @id @default(cuid())
+  name      String   @db.VarChar(120)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  scripts   Script[]
+}
+
+model Script {
+  id        String       @id @default(cuid())
+  folderId  String
+  title     String       @db.VarChar(160)
+  text      String       @db.MediumText
+  /// Evita que duas pessoas sobrescrevam a edição uma da outra.
+  version   Int          @default(1)
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+  folder    ScriptFolder @relation(fields: [folderId], references: [id], onDelete: Cascade)
+
+  @@index([folderId, createdAt])
+}
+
+model RateLimit {
+  id        String   @id @db.VarChar(100)
+  count     Int
+  expiresAt DateTime
+
+  @@index([expiresAt])
+}

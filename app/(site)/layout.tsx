@@ -1,22 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { Bai_Jamjuree, Bakbak_One } from "next/font/google";
 
+import { fontVariables } from "@/lib/fonts";
 import { isIndexable, site } from "@/lib/site";
 import "./globals.css";
-
-const bakbaOne = Bakbak_One({
-  variable: "--title-font",
-  weight: "400",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const baiJamjuree = Bai_Jamjuree({
-  variable: "--general-font",
-  weight: ["700", "600", "500", "400"],
-  subsets: ["latin"],
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -41,6 +27,15 @@ export const metadata: Metadata = {
     siteName: site.name,
     title: site.title,
     description: site.shortDescription,
+    images: [
+      {
+        url: "/opengraph-image.jpg",
+        width: 1200,
+        height: 630,
+        type: "image/jpeg",
+        alt: "Jônatas Manhães — estratégia política, comunicação eleitoral e posicionamento para vencer antes da eleição.",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
@@ -88,7 +83,7 @@ export default function RootLayout({
   return (
     <html
       lang={site.language}
-      className={`${bakbaOne.variable} ${baiJamjuree.variable} h-full antialiased`}
+      className={`${fontVariables} h-full antialiased`}
     >
       <head>
         {/* Sem JS o observer não roda: mostra o conteúdo sem animação */}

@@ -7,22 +7,49 @@
     "build": "next build",
     "start": "next start",
     "lint": "biome check",
-    "format": "biome format --write"
+    "format": "biome format --write",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "postinstall": "prisma generate",
+    "db:up": "docker compose up -d --wait",
+    "db:migrate": "prisma migrate dev",
+    "db:deploy": "prisma migrate deploy",
+    "user:create": "tsx scripts/create-user.ts",
+    "user:test": "tsx scripts/create-user.ts --teste"
   },
   "dependencies": {
+    "@hookform/resolvers": "^7.0.26",
+    "@prisma/adapter-mariadb": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "class-variance-authority": "^0.7.1",
+    "cn": "^0.5.2",
     "embla-carousel-react": "^8.6.0",
+    "jszip": "^3.10.2",
     "lucide-react": "^1.24.0",
-    "next": "16.2.10",
+    "mariadb": "3.5.4",
+    "next": "16.4.6",
+    "next-auth": "4.24.15",
+    "pdfjs-dist": "^6.5.438",
+    "radix-ui": "^1.9.1",
     "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "react-dom": "19.2.4",
+    "react-hook-form": "^7.94.0",
+    "server-only": "^0.0.1",
+    "sonner": "^2.0.8",
+    "tw-animate-css": "^1.5.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@biomejs/biome": "2.2.0",
     "@tailwindcss/postcss": "^4",
-    "@types/node": "^20",
+    "@types/node": "^24.19.5",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "dotenv": "^18.0.10",
+    "prisma": "7.10.1",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "tsx": "^4.23.16",
+    "typescript": "^5",
+    "vitest": "^5.1.2"
   }
 }
